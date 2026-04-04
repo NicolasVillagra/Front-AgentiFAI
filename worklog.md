@@ -235,3 +235,28 @@ Stage Summary:
 - Zero neon/glow/gradient effects remaining
 - Zero lint errors, clean compilation (GET / 200)
 - All functionality preserved, only visual styling changed
+
+---
+Task ID: 16
+Agent: Main Coordinator
+Task: Redesign agent creation flow as terminal/canvas with progressive code generation
+
+Work Log:
+- Created new TerminalCanvas.tsx component (macOS-style terminal with title bar, line numbers, syntax-highlighted output, blinking cursor, status bar)
+- Rewrote CreationProgress.tsx to generate ~80 terminal lines organized in 4 phases (Guardian → Designer → Tester → Deployer)
+- Terminal shows realistic CLI output: agentfi commands, YAML-like config generation, tool definitions, test results, wallet/NFT deployment
+- Syntax highlighting: amber for keys, cyan for values/addresses, emerald for success, zinc for commands/output
+- Updated PromptInput.tsx layout: creating state shows terminal + sidebar preview (3+2 grid)
+- Complete state centered with success card and action buttons
+- Added CreationResult type export in CreationProgress.tsx
+- Zero lint errors, clean compilation verified
+
+Files created: src/components/create/TerminalCanvas.tsx
+Files modified: src/components/create/CreationProgress.tsx, src/components/create/PromptInput.tsx
+
+Stage Summary:
+- Terminal/canvas creation flow replaces previous step-card approach
+- Realistic CLI-like progressive code generation with 4 build phases
+- macOS-style terminal window with line numbers, auto-scroll, blinking cursor
+- AgentPreview sidebar preserved alongside terminal
+- All existing functionality (idle, creating, complete states) maintained
