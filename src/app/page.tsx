@@ -116,7 +116,7 @@ function DashboardPage() {
 
 function MarketplacePage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pt-24">
       <MarketplaceView />
     </div>
   );
@@ -124,7 +124,7 @@ function MarketplacePage() {
 
 function MyAgentsPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pt-24">
       <MyAgentsView />
     </div>
   );
