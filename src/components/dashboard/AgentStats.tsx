@@ -19,7 +19,7 @@ const statCards = [
     icon: Activity,
     format: (val: number) => val.toLocaleString(),
     change: '+12%',
-    color: 'text-agentfi-cyan',
+    color: 'text-zinc-400',
   },
   {
     key: 'successRate' as const,
@@ -27,7 +27,7 @@ const statCards = [
     icon: CheckCircle2,
     format: (val: number) => `${val.toFixed(1)}%`,
     change: '+0.3%',
-    color: 'text-emerald-400',
+    color: 'text-zinc-400',
   },
   {
     key: 'totalTokensUsed' as const,
@@ -38,7 +38,7 @@ const statCards = [
       return val.toLocaleString();
     },
     change: '+8.2%',
-    color: 'text-purple-400',
+    color: 'text-zinc-400',
   },
   {
     key: 'totalSolSpent' as const,
@@ -46,7 +46,7 @@ const statCards = [
     icon: Zap,
     format: (val: number) => val.toFixed(4),
     change: '+0.0012',
-    color: 'text-amber-400',
+    color: 'text-zinc-400',
   },
 ];
 

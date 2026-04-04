@@ -125,7 +125,7 @@ export function getStatusColor(status: string): string {
       return 'text-amber-400';
     case 'creating':
     case 'deploying':
-      return 'text-purple-400';
+      return 'text-zinc-300';
     case 'failed':
       return 'text-red-400';
     default:

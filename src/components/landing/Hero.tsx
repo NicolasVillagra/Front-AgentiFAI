@@ -3,35 +3,12 @@
 import { motion } from 'framer-motion';
 import { useAgentStore } from '@/store/agentStore';
 
-const particles = Array.from({ length: 8 }, (_, i) => ({
-  id: i,
-  left: `${Math.random() * 100}%`,
-  animationDuration: `${8 + Math.random() * 12}s`,
-  animationDelay: `${Math.random() * 8}s`,
-  size: `${1 + Math.random() * 3}px`,
-}));
 
 export function Hero() {
   const setCurrentView = useAgentStore((s) => s.setCurrentView);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern hero-gradient">
-      {/* Floating particles */}
-      {particles.map((p) => (
-        <div
-          key={p.id}
-          className="particle"
-          style={{
-            left: p.left,
-            bottom: '-10px',
-            width: p.size,
-            height: p.size,
-            animationDuration: p.animationDuration,
-            animationDelay: p.animationDelay,
-          }}
-        />
-      ))}
-
       {/* Centered content */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
         {/* Animated badge */}
@@ -86,13 +63,13 @@ export function Hero() {
         >
           <button
             onClick={() => setCurrentView('create')}
-            className="bg-gradient-to-r from-purple-600 to-purple-500 glow-purple text-white rounded-xl px-6 py-3 font-semibold transition-all duration-200 hover:scale-105 cursor-pointer"
+            className="bg-white text-zinc-900 hover:bg-zinc-200 font-semibold transition-colors rounded-xl px-6 py-3 cursor-pointer"
           >
             Create Your Agent
           </button>
           <button
             onClick={() => setCurrentView('marketplace')}
-            className="border border-agentfi-border text-white rounded-xl px-6 py-3 font-semibold transition-all duration-200 hover:bg-agentfi-card cursor-pointer"
+            className="border border-zinc-700 text-zinc-300 hover:bg-zinc-800 hover:text-white rounded-xl px-6 py-3 font-semibold transition-colors cursor-pointer"
           >
             Explore Marketplace
           </button>

@@ -66,7 +66,7 @@ export default function AgentHeader({
                     ? 'bg-amber-400'
                     : agent.status === 'failed'
                     ? 'bg-red-400'
-                    : 'bg-purple-400'
+                    : 'bg-zinc-400'
                 } ${getStatusDotClass(agent.status)}`}
               />
               {agent.status}

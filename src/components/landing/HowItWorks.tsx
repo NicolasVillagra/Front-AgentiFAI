@@ -97,7 +97,7 @@ export function HowItWorks() {
 
                 <div className="glass-card p-6 text-center h-full">
                   {/* Step number */}
-                  <div className="w-12 h-12 rounded-full bg-purple-600/20 text-purple-400 font-bold flex items-center justify-center mx-auto mb-4">
+                  <div className="w-12 h-12 rounded-full bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center mx-auto mb-4">
                     {step.number}
                   </div>
 

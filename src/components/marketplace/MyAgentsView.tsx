@@ -145,7 +145,7 @@ function MyAgentCard({ agent, index }: MyAgentCardProps) {
           </Button>
           <Button
             size="sm"
-            className="bg-purple-600 hover:bg-purple-500 text-white text-sm px-3 py-1.5 rounded-lg h-8 gap-1.5"
+            className="bg-white text-zinc-900 hover:bg-zinc-200 text-sm px-3 py-1.5 rounded-lg h-8 gap-1.5"
             onClick={() => setSelectedAgent(agent.id)}
           >
             <LayoutDashboard className="size-3.5" />
@@ -179,7 +179,7 @@ export default function MyAgentsView() {
               setWalletConnected('7xKpXgVsT9MqR3z8YnJkLpDfWsNtBcRv', 42.5);
               toast.success('Wallet connected!');
             }}
-            className="bg-purple-600 hover:bg-purple-500 text-white gap-2"
+            className="bg-white text-zinc-900 hover:bg-zinc-200 gap-2"
           >
             <Wallet className="size-4" />
             Connect Wallet
@@ -195,13 +195,13 @@ export default function MyAgentsView() {
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
           <h1 className="text-3xl font-bold gradient-text">My Agents</h1>
-          <span className="px-2.5 py-0.5 rounded-full bg-purple-600/20 text-purple-400 text-sm font-medium border border-purple-600/30">
+          <span className="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-sm font-medium border border-zinc-700">
             {MOCK_MY_AGENTS.length}
           </span>
         </div>
         <Button
           onClick={() => setCurrentView('create')}
-          className="bg-purple-600 hover:bg-purple-500 text-white gap-2"
+          className="bg-white text-zinc-900 hover:bg-zinc-200 gap-2"
         >
           <Plus className="size-4" />
           Create New Agent

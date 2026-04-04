@@ -102,7 +102,7 @@ function DashboardPage() {
           <p className="text-agentfi-text-secondary mb-4">No agent selected.</p>
           <button
             onClick={() => setCurrentView('my-agents')}
-            className="px-4 py-2 rounded-xl bg-purple-600 text-white text-sm font-medium hover:bg-purple-500 transition-colors"
+            className="px-4 py-2 rounded-xl bg-white text-zinc-900 text-sm font-medium hover:bg-zinc-200 transition-colors"
           >
             Go to My Agents
           </button>

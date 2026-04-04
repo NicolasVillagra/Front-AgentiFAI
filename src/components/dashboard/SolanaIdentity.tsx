@@ -85,7 +85,7 @@ export default function SolanaIdentity({ agent }: SolanaIdentityProps) {
     >
       {/* Title */}
       <div className="flex items-center gap-2 mb-6">
-        <Wallet className="size-5 text-agentfi-purple" />
+        <Wallet className="size-5 text-zinc-400" />
         <h2 className="text-lg font-semibold text-agentfi-text">
           Solana Identity
         </h2>
@@ -93,8 +93,8 @@ export default function SolanaIdentity({ agent }: SolanaIdentityProps) {
 
       {/* Placeholder NFT Image */}
       <div className="flex justify-center mb-5">
-        <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-purple-600/40 via-cyan-600/30 to-purple-800/40 flex items-center justify-center border border-agentfi-border">
-          <Bot className="size-10 text-agentfi-purple/80" />
+        <div className="w-20 h-20 rounded-xl bg-zinc-800 flex items-center justify-center border border-zinc-700">
+          <Bot className="size-10 text-zinc-500" />
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export default function SolanaIdentity({ agent }: SolanaIdentityProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-8 text-agentfi-text-muted hover:text-agentfi-cyan"
+                className="size-8 text-agentfi-text-muted hover:text-zinc-300"
               >
                 <ExternalLink className="size-3.5" />
               </Button>
@@ -189,7 +189,7 @@ export default function SolanaIdentity({ agent }: SolanaIdentityProps) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8 text-agentfi-text-muted hover:text-agentfi-cyan"
+                  className="size-8 text-agentfi-text-muted hover:text-zinc-300"
                 >
                   <ExternalLink className="size-3.5" />
                 </Button>
@@ -207,7 +207,7 @@ export default function SolanaIdentity({ agent }: SolanaIdentityProps) {
       <Dialog open={fundOpen} onOpenChange={setFundOpen}>
         <DialogTrigger asChild>
           <Button
-            className="w-full mt-5 gap-2 bg-agentfi-purple hover:bg-agentfi-purple/90 text-white"
+            className="w-full mt-5 gap-2 bg-white text-zinc-900 hover:bg-zinc-200"
           >
             <Send className="size-4" />
             Fund Agent
@@ -256,7 +256,7 @@ export default function SolanaIdentity({ agent }: SolanaIdentityProps) {
             <Button
               onClick={handleFund}
               disabled={funding || !fundAmount || parseFloat(fundAmount) <= 0}
-              className="bg-agentfi-purple hover:bg-agentfi-purple/90 text-white"
+              className="bg-white text-zinc-900 hover:bg-zinc-200"
             >
               {funding ? (
                 <>

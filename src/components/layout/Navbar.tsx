@@ -84,7 +84,7 @@ export function Navbar() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={handleCreateClick}
-            className="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-white text-sm bg-gradient-to-r from-agentfi-purple to-agentfi-cyan glow-purple hover:opacity-90 transition-opacity"
+            className="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm bg-white text-zinc-900 hover:bg-zinc-200 transition-colors"
           >
             <Zap className="size-4" />
             Create Agent
@@ -117,7 +117,7 @@ export function Navbar() {
                     onClick={() => handleNavClick(link.view)}
                     className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                       currentView === link.view
-                        ? 'bg-agentfi-purple/10 text-agentfi-purple'
+                        ? 'bg-zinc-800 text-white'
                         : 'text-agentfi-text-secondary hover:text-white hover:bg-agentfi-card'
                     }`}
                   >
@@ -127,7 +127,7 @@ export function Navbar() {
                 <div className="border-t border-agentfi-border my-2" />
                 <button
                   onClick={handleCreateClick}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-white text-sm bg-gradient-to-r from-agentfi-purple to-agentfi-cyan glow-purple"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white text-zinc-900 hover:bg-zinc-200 transition-colors"
                 >
                   <Zap className="size-4" />
                   Create Agent

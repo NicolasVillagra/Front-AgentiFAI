@@ -219,7 +219,7 @@ export default function LiveLog({ agentId, isRunning }: LiveLogProps) {
       {/* Header */}
       <div className="flex items-center justify-between p-4 pb-0">
         <div className="flex items-center gap-2">
-          <Terminal className="size-4 text-agentfi-cyan" />
+          <Terminal className="size-4 text-zinc-400" />
           <h2 className="text-lg font-semibold text-agentfi-text">
             Live Activity
           </h2>
@@ -282,7 +282,7 @@ export default function LiveLog({ agentId, isRunning }: LiveLogProps) {
                 </span>
 
                 {/* Tool */}
-                <span className="text-cyan-400 whitespace-nowrap shrink-0 flex items-center gap-1 text-xs">
+                <span className="text-zinc-400 whitespace-nowrap shrink-0 flex items-center gap-1 text-xs">
                   <Terminal className="size-3" />
                   {log.tool}
                 </span>

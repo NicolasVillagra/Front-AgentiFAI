@@ -56,7 +56,7 @@ interface CreationProgressProps {
 function StatusBadge({ status }: { status: StepStatus }) {
   const config: Record<StepStatus, { label: string; className: string }> = {
     pending: { label: 'Pending', className: 'text-agentfi-text-muted bg-agentfi-border/30' },
-    running: { label: 'Running', className: 'text-agentfi-purple bg-purple-500/10' },
+    running: { label: 'Running', className: 'text-zinc-300 bg-zinc-800' },
     complete: { label: 'Complete', className: 'text-agentfi-green bg-emerald-500/10' },
     failed: { label: 'Failed', className: 'text-agentfi-red bg-red-500/10' },
   };
@@ -88,7 +88,7 @@ function StepRow({
   const Icon = stepMeta.icon;
   const borderColor =
     stepData.status === 'running'
-      ? 'border-l-purple-500'
+      ? 'border-l-zinc-500'
       : stepData.status === 'complete'
         ? 'border-l-emerald-500'
         : stepData.status === 'failed'
@@ -103,31 +103,29 @@ function StepRow({
       className="relative"
     >
       {stepData.status === 'running' && (
-        <div className="animated-gradient-border">
-          <div className="bg-agentfi-card p-4 rounded-xl">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5">
-                <Icon className="w-5 h-5 text-agentfi-purple" />
+        <div className="bg-agentfi-card p-4 rounded-xl">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5">
+              <Icon className="w-5 h-5 text-zinc-300" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-sm font-semibold text-agentfi-text">{stepMeta.label}</span>
+                <StatusBadge status={stepData.status} />
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-sm font-semibold text-agentfi-text">{stepMeta.label}</span>
-                  <StatusBadge status={stepData.status} />
+              <p className="text-sm text-agentfi-text-secondary">{stepData.message}</p>
+              {stepData.data && (
+                <div className="mt-2 space-y-1">
+                  {Object.entries(stepData.data).map(([key, value]) => (
+                    <div key={key} className="flex items-center gap-2 text-xs">
+                      <span className="text-agentfi-text-muted">{key}:</span>
+                      <span className="font-mono text-zinc-400">
+                        {typeof value === 'string' ? value : JSON.stringify(value)}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <p className="text-sm text-agentfi-text-secondary">{stepData.message}</p>
-                {stepData.data && (
-                  <div className="mt-2 space-y-1">
-                    {Object.entries(stepData.data).map(([key, value]) => (
-                      <div key={key} className="flex items-center gap-2 text-xs">
-                        <span className="text-agentfi-text-muted">{key}:</span>
-                        <span className="font-mono text-agentfi-cyan">
-                          {typeof value === 'string' ? value : JSON.stringify(value)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -177,7 +175,7 @@ function StepRow({
                     {Object.entries(stepData.data).map(([key, value]) => (
                       <div key={key} className="flex items-center gap-2 text-xs slide-in-bottom">
                         <span className="text-agentfi-text-muted">{key}:</span>
-                        <span className="font-mono text-agentfi-cyan">
+                        <span className="font-mono text-zinc-400">
                           {typeof value === 'string' ? value : JSON.stringify(value)}
                         </span>
                       </div>
@@ -331,7 +329,7 @@ export function CreationProgress({ onComplete, prompt }: CreationProgressProps) 
       {/* Progress header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Loader2 className="w-4 h-4 text-agentfi-purple animate-spin" />
+          <Loader2 className="w-4 h-4 text-zinc-400 animate-spin" />
           <span className="text-sm font-medium text-agentfi-text">
             Deploying Agent...
           </span>
@@ -344,7 +342,7 @@ export function CreationProgress({ onComplete, prompt }: CreationProgressProps) 
       {/* Progress bar */}
       <div className="w-full h-1.5 bg-agentfi-border rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full"
+          className="h-full bg-zinc-400 rounded-full"
           initial={{ width: 0 }}
           animate={{ width: `${progressPercent}%` }}
           transition={{ duration: 0.5, ease: 'easeOut' }}

@@ -16,13 +16,13 @@ function buildPhase1(): DemoLine[] {
   return [
     { text: '> Analyzing prompt...', color: 'text-agentfi-text-secondary', delay: 0 },
     { text: '> Understanding agent requirements...', color: 'text-agentfi-text-secondary', delay: 800 },
-    { text: '> Building agent specification...', color: 'text-agentfi-cyan', delay: 1600 },
+    { text: '> Building agent specification...', color: 'text-zinc-400', delay: 1600 },
   ];
 }
 
 function buildPhase2(): DemoLine[] {
   return [
-    { text: '[Guardian] Checking safety constraints...', color: 'text-amber-400', delay: 0 },
+    { text: '[Guardian] Checking safety constraints...', color: 'text-zinc-300', delay: 0 },
     { text: '[Guardian] Validating tool permissions...', color: 'text-agentfi-text-secondary', delay: 1000 },
     { text: '[Guardian] ✓ All constraints passed', color: 'text-emerald-400', delay: 2500 },
   ];
@@ -30,17 +30,17 @@ function buildPhase2(): DemoLine[] {
 
 function buildPhase3(): DemoLine[] {
   return [
-    { text: '[Designer] Generating tools...', color: 'text-agentfi-cyan', delay: 0 },
-    { text: '  → fetch_price', color: 'text-purple-400', delay: 800 },
-    { text: '  → check_trends', color: 'text-purple-400', delay: 1600 },
-    { text: '  → send_notification', color: 'text-purple-400', delay: 2400 },
+    { text: '[Designer] Generating tools...', color: 'text-zinc-400', delay: 0 },
+    { text: '  → fetch_price', color: 'text-zinc-400', delay: 800 },
+    { text: '  → check_trends', color: 'text-zinc-400', delay: 1600 },
+    { text: '  → send_notification', color: 'text-zinc-400', delay: 2400 },
     { text: '[Designer] ✓ 3 tools generated', color: 'text-emerald-400', delay: 3200 },
   ];
 }
 
 function buildPhase4(): DemoLine[] {
   return [
-    { text: '[Tester] Running tests...', color: 'text-amber-400', delay: 0 },
+    { text: '[Tester] Running tests...', color: 'text-zinc-300', delay: 0 },
     { text: '[Tester] 1/3 ✓ fetch_price', color: 'text-agentfi-text-secondary', delay: 600 },
     { text: '[Tester] 2/3 ✓ check_trends', color: 'text-agentfi-text-secondary', delay: 1200 },
     { text: '[Tester] 3/3 ✓ send_notification', color: 'text-agentfi-text-secondary', delay: 1800 },
@@ -50,13 +50,13 @@ function buildPhase4(): DemoLine[] {
 
 function buildPhase5(): DemoLine[] {
   const lines: DemoLine[] = [
-    { text: '[Deployer] Deploying to Solana...', color: 'text-agentfi-purple', delay: 0 },
+    { text: '[Deployer] Deploying to Solana...', color: 'text-zinc-400', delay: 0 },
   ];
   // Reveal wallet address character by character
   for (let i = 1; i <= WALLET_ADDRESS.length; i++) {
     lines.push({
       text: `[Deployer] Wallet: ${WALLET_ADDRESS.slice(0, i)}${i < WALLET_ADDRESS.length ? '_' : ''}`,
-      color: 'text-agentfi-cyan',
+      color: 'text-zinc-400',
       delay: 300 + i * 80,
     });
   }
@@ -229,7 +229,7 @@ export function LiveDemo() {
                     i < phaseIndex
                       ? 'bg-emerald-500'
                       : i === phaseIndex
-                        ? 'bg-purple-500'
+                        ? 'bg-zinc-400'
                         : 'bg-agentfi-border'
                   }`}
                 />
@@ -251,7 +251,7 @@ export function LiveDemo() {
                 </motion.div>
               ))}
 
-            {/* Success glow */}
+            {/* Success state */}
             <AnimatePresence>
               {isSuccess && (
                 <motion.div
@@ -259,7 +259,7 @@ export function LiveDemo() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="flex items-center gap-2 mt-4 pt-4 border-t border-emerald-500/20"
+                  className="flex items-center gap-2 mt-4 pt-4 border-t border-zinc-700"
                 >
                   <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                   <span className="text-emerald-400 font-semibold">

@@ -42,87 +42,87 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* AgentFi custom colors */
-  --color-agentfi-bg: #0A0A0F;
-  --color-agentfi-bg-secondary: #111118;
-  --color-agentfi-card: #16161F;
-  --color-agentfi-border: #1E1E2E;
-  --color-agentfi-purple: #7C3AED;
-  --color-agentfi-cyan: #06B6D4;
-  --color-agentfi-green: #10B981;
-  --color-agentfi-red: #EF4444;
-  --color-agentfi-text: #F8F8FF;
-  --color-agentfi-text-secondary: #8B8BA7;
-  --color-agentfi-text-muted: #4B4B6B;
+  /* AgentFi custom colors — MINIMAL DARK THEME */
+  --color-agentfi-bg: #09090B;
+  --color-agentfi-bg-secondary: #111113;
+  --color-agentfi-card: #18181B;
+  --color-agentfi-border: #27272A;
+  --color-agentfi-purple: #E4E4E7;
+  --color-agentfi-cyan: #A1A1AA;
+  --color-agentfi-green: #4ADE80;
+  --color-agentfi-red: #F87171;
+  --color-agentfi-text: #FAFAFA;
+  --color-agentfi-text-secondary: #A1A1AA;
+  --color-agentfi-text-muted: #52525B;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: #0A0A0F;
-  --foreground: #F8F8FF;
-  --card: #16161F;
-  --card-foreground: #F8F8FF;
-  --popover: #16161F;
-  --popover-foreground: #F8F8FF;
-  --primary: #7C3AED;
-  --primary-foreground: #F8F8FF;
-  --secondary: #1E1E2E;
-  --secondary-foreground: #F8F8FF;
-  --muted: #111118;
-  --muted-foreground: #8B8BA7;
-  --accent: #1E1E2E;
-  --accent-foreground: #F8F8FF;
-  --destructive: #EF4444;
-  --border: #1E1E2E;
-  --input: #1E1E2E;
-  --ring: #7C3AED;
-  --chart-1: #7C3AED;
-  --chart-2: #06B6D4;
-  --chart-3: #10B981;
-  --chart-4: #F59E0B;
-  --chart-5: #EF4444;
-  --sidebar: #111118;
-  --sidebar-foreground: #F8F8FF;
-  --sidebar-primary: #7C3AED;
-  --sidebar-primary-foreground: #F8F8FF;
-  --sidebar-accent: #1E1E2E;
-  --sidebar-accent-foreground: #F8F8FF;
-  --sidebar-border: #1E1E2E;
-  --sidebar-ring: #7C3AED;
+  --background: #09090B;
+  --foreground: #FAFAFA;
+  --card: #18181B;
+  --card-foreground: #FAFAFA;
+  --popover: #18181B;
+  --popover-foreground: #FAFAFA;
+  --primary: #E4E4E7;
+  --primary-foreground: #09090B;
+  --secondary: #27272A;
+  --secondary-foreground: #FAFAFA;
+  --muted: #111113;
+  --muted-foreground: #A1A1AA;
+  --accent: #27272A;
+  --accent-foreground: #FAFAFA;
+  --destructive: #F87171;
+  --border: #27272A;
+  --input: #27272A;
+  --ring: #52525B;
+  --chart-1: #FAFAFA;
+  --chart-2: #A1A1AA;
+  --chart-3: #4ADE80;
+  --chart-4: #FBBF24;
+  --chart-5: #F87171;
+  --sidebar: #111113;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #FAFAFA;
+  --sidebar-primary-foreground: #09090B;
+  --sidebar-accent: #27272A;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: #27272A;
+  --sidebar-ring: #52525B;
 }
 
 .dark {
-  --background: #0A0A0F;
-  --foreground: #F8F8FF;
-  --card: #16161F;
-  --card-foreground: #F8F8FF;
-  --popover: #16161F;
-  --popover-foreground: #F8F8FF;
-  --primary: #7C3AED;
-  --primary-foreground: #F8F8FF;
-  --secondary: #1E1E2E;
-  --secondary-foreground: #F8F8FF;
-  --muted: #111118;
-  --muted-foreground: #8B8BA7;
-  --accent: #1E1E2E;
-  --accent-foreground: #F8F8FF;
-  --destructive: #EF4444;
-  --border: #1E1E2E;
-  --input: #1E1E2E;
-  --ring: #7C3AED;
-  --chart-1: #7C3AED;
-  --chart-2: #06B6D4;
-  --chart-3: #10B981;
-  --chart-4: #F59E0B;
-  --chart-5: #EF4444;
-  --sidebar: #111118;
-  --sidebar-foreground: #F8F8FF;
-  --sidebar-primary: #7C3AED;
-  --sidebar-primary-foreground: #F8F8FF;
-  --sidebar-accent: #1E1E2E;
-  --sidebar-accent-foreground: #F8F8FF;
-  --sidebar-border: #1E1E2E;
-  --sidebar-ring: #7C3AED;
+  --background: #09090B;
+  --foreground: #FAFAFA;
+  --card: #18181B;
+  --card-foreground: #FAFAFA;
+  --popover: #18181B;
+  --popover-foreground: #FAFAFA;
+  --primary: #E4E4E7;
+  --primary-foreground: #09090B;
+  --secondary: #27272A;
+  --secondary-foreground: #FAFAFA;
+  --muted: #111113;
+  --muted-foreground: #A1A1AA;
+  --accent: #27272A;
+  --accent-foreground: #FAFAFA;
+  --destructive: #F87171;
+  --border: #27272A;
+  --input: #27272A;
+  --ring: #52525B;
+  --chart-1: #FAFAFA;
+  --chart-2: #A1A1AA;
+  --chart-3: #4ADE80;
+  --chart-4: #FBBF24;
+  --chart-5: #F87171;
+  --sidebar: #111113;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #FAFAFA;
+  --sidebar-primary-foreground: #09090B;
+  --sidebar-accent: #27272A;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: #27272A;
+  --sidebar-ring: #52525B;
 }
 
 @layer base {
@@ -136,107 +136,46 @@
 }
 
 /* ============================================================ */
-/* AgentFi Custom Utilities                                      */
+/* AgentFi Custom Utilities — Minimal Dark Theme                  */
 /* ============================================================ */
 
 /* Grid pattern background */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Glassmorphism card */
+/* Card — clean, no blur */
 .glass-card {
-  background: rgba(22, 22, 31, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 30, 46, 0.8);
-  border-radius: 1rem;
+  background: #18181B;
+  border: 1px solid #27272A;
+  border-radius: 0.75rem;
 }
 
-/* Gradient text */
+/* Gradient text — subtle white */
 .gradient-text {
-  background: linear-gradient(135deg, #7C3AED, #06B6D4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #FAFAFA;
 }
 
-/* Glow effect */
+/* Glow effect — removed (no glow in minimal theme) */
 .glow-purple {
-  box-shadow:
-    0 0 20px rgba(124, 58, 237, 0.3),
-    0 0 60px rgba(124, 58, 237, 0.1);
+  box-shadow: none;
 }
 
 .glow-cyan {
-  box-shadow:
-    0 0 20px rgba(6, 182, 212, 0.3),
-    0 0 60px rgba(6, 182, 212, 0.1);
+  box-shadow: none;
 }
 
-/* Animated gradient border */
+/* Animated gradient border — simplified to static border */
 .animated-gradient-border {
-  position: relative;
-  border-radius: 1rem;
-  overflow: hidden;
+  border: 1px solid #3F3F46;
+  border-radius: 0.75rem;
 }
 
 .animated-gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: 1rem;
-  background: linear-gradient(
-    var(--gradient-angle, 0deg),
-    #7C3AED,
-    #06B6D4,
-    #7C3AED
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: gradient-rotate 3s linear infinite;
-}
-
-@property --gradient-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes gradient-rotate {
-  to {
-    --gradient-angle: 360deg;
-  }
-}
-
-/* Pulse dot */
-.pulse-dot {
-  position: relative;
-}
-
-.pulse-dot::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  background: inherit;
-  opacity: 0.5;
-  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.5);
-    opacity: 0;
-  }
+  display: none;
 }
 
 /* Typewriter effect */
@@ -253,55 +192,25 @@
 .typewriter-cursor::after {
   content: '|';
   animation: typewriter-blink 0.8s step-end infinite;
-  color: #7C3AED;
+  color: #A1A1AA;
 }
 
-/* Smooth scrollbar */
+/* Smooth scrollbar — thin, minimal */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #111118;
-  border-radius: 3px;
+  background: transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #1E1E2E;
-  border-radius: 3px;
+  background: #27272A;
+  border-radius: 2px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #2E2E3E;
-}
-
-/* Floating particles */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-100vh) translateX(20px);
-    opacity: 0;
-  }
-}
-
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: rgba(124, 58, 237, 0.4);
-  border-radius: 50%;
-  animation: float linear infinite;
-  pointer-events: none;
+  background: #3F3F46;
 }
 
 /* Terminal styling */
@@ -309,21 +218,6 @@
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.8125rem;
   line-height: 1.6;
-}
-
-/* Step connector line */
-.step-connector {
-  position: relative;
-}
-
-.step-connector::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: -50%;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, #1E1E2E, transparent);
 }
 
 /* Slide in animation for log entries */
@@ -355,28 +249,26 @@
 .shimmer {
   background: linear-gradient(
     90deg,
-    #16161F 25%,
-    #1E1E2E 50%,
-    #16161F 75%
+    #18181B 25%,
+    #27272A 50%,
+    #18181B 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
 }
 
-/* Hero radial gradient */
+/* Hero radial gradient — very subtle */
 .hero-gradient {
   background: radial-gradient(
-    ellipse 60% 50% at 50% 50%,
-    rgba(124, 58, 237, 0.08),
+    ellipse 80% 50% at 50% 50%,
+    rgba(255, 255, 255, 0.02),
     transparent
   );
 }
 
-/* Badge gradient border */
+/* Badge — clean solid */
 .badge-gradient {
-  border: 1px solid transparent;
-  background-image: linear-gradient(#111118, #111118),
-    linear-gradient(135deg, #7C3AED, #06B6D4);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  background: #18181B;
+  border: 1px solid #27272A;
+  border-radius: 9999px;
 }

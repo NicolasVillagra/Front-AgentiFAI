@@ -109,7 +109,7 @@ export function AgentPreview({ creationState, result }: AgentPreviewProps) {
   return (
     <div className="glass-card p-6 h-full">
       <div className="flex items-center gap-2 mb-5">
-        <Bot className="w-5 h-5 text-agentfi-purple" />
+        <Bot className="w-5 h-5 text-zinc-400" />
         <h3 className="text-lg font-semibold text-agentfi-text">Agent Preview</h3>
       </div>
 
@@ -146,12 +146,12 @@ function IdlePreview() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: i * 0.1 }}
-          className="glass-card p-3 cursor-pointer hover:border-agentfi-purple/30 transition-colors group"
+          className="glass-card p-3 cursor-pointer hover:border-zinc-600 transition-colors group"
         >
           <div className="flex items-start justify-between gap-2 mb-2">
             <div className="flex items-center gap-2">
               <StatusDot status={agent.status} />
-              <span className="text-sm font-medium text-agentfi-text group-hover:text-agentfi-purple transition-colors">
+              <span className="text-sm font-medium text-agentfi-text group-hover:text-white transition-colors">
                 {agent.name}
               </span>
             </div>
@@ -265,14 +265,14 @@ function CreatingPreview({ result }: { result?: CreationResult | null }) {
           transition={{ duration: 0.4 }}
         >
           <div className="flex items-center gap-2 mb-1">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-zinc-700 flex items-center justify-center">
               <Bot className="w-4 h-4 text-white" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-agentfi-text typewriter-cursor">
                 {agentName}
               </h4>
-              <span className="text-[10px] text-agentfi-purple">Being created...</span>
+              <span className="text-[10px] text-zinc-400">Being created...</span>
             </div>
           </div>
         </motion.div>
@@ -322,7 +322,7 @@ function CreatingPreview({ result }: { result?: CreationResult | null }) {
             Tools
           </span>
           {result && (
-            <span className="text-[10px] text-agentfi-purple">
+            <span className="text-[10px] text-zinc-400">
               {visibleTools}/{result.tools.length}
             </span>
           )}
@@ -392,12 +392,12 @@ function CompletePreview({ result }: { result?: CreationResult | null }) {
     >
       {/* Agent header */}
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center glow-purple">
+        <div className="w-12 h-12 rounded-xl bg-zinc-800 flex items-center justify-center">
           <Bot className="w-6 h-6 text-white" />
         </div>
         <div>
           <h4 className="text-base font-bold text-agentfi-text">{result.agentName}</h4>
-          <span className="text-xs text-agentfi-green flex items-center gap-1">
+          <span className="text-xs text-emerald-400 flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3" />
             Deployed
           </span>
@@ -456,12 +456,12 @@ function CompletePreview({ result }: { result?: CreationResult | null }) {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-agentfi-border">
         <div className="glass-card p-2.5 text-center">
-          <Eye className="w-3.5 h-3.5 text-agentfi-purple mx-auto mb-1" />
+          <Eye className="w-3.5 h-3.5 text-zinc-400 mx-auto mb-1" />
           <span className="text-[10px] text-agentfi-text-muted block">Executions</span>
           <span className="text-sm font-bold text-agentfi-text">0</span>
         </div>
         <div className="glass-card p-2.5 text-center">
-          <TrendingUp className="w-3.5 h-3.5 text-agentfi-cyan mx-auto mb-1" />
+          <TrendingUp className="w-3.5 h-3.5 text-zinc-400 mx-auto mb-1" />
           <span className="text-[10px] text-agentfi-text-muted block">Success Rate</span>
           <span className="text-sm font-bold text-agentfi-text">--</span>
         </div>

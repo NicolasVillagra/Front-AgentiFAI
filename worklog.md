@@ -202,3 +202,36 @@ Stage Summary:
 - Zero lint errors
 - Dev server compiles and renders successfully
 - All 50+ files complete and functional
+
+---
+Task ID: 15
+Agent: Main Coordinator + 2 subagents
+Task: Redesign to minimalist dark theme (user feedback: "colores muy llamativos y neon")
+
+Work Log:
+- Rewrote globals.css with new minimalist color palette inspired by Linear/Raycast/Vercel
+- Changed color scheme: purple/cyan/green neon → zinc-based monochrome with white CTAs
+- Removed all glow effects (glow-purple, glow-cyan → no box-shadow)
+- Removed animated gradient borders → simple static borders
+- Removed floating particles from Hero
+- Updated 20+ component files to remove hardcoded neon colors
+- Changed all CTAs from purple gradients to white bg with dark text
+- Updated status colors to be more muted
+- Simplified card styling (removed backdrop-blur glassmorphism)
+- Updated scrollbar, shimmer, and utility classes to minimal style
+
+Color mapping applied:
+- Primary CTA: bg-purple-600 gradient → bg-white text-zinc-900
+- Accent text: text-agentfi-purple/cyan → text-zinc-300/400
+- Icon backgrounds: colored → bg-zinc-800 text-zinc-400
+- Progress bars: purple-cyan gradient → solid zinc-400
+- Borders: purple-tinted → zinc-600/zinc-700
+- Cards: glassmorphism blur → solid dark bg
+
+Files modified: globals.css, page.tsx, Navbar.tsx, Footer.tsx, WalletButton.tsx, StatusBadge.tsx, GradientBorder.tsx, Hero.tsx, HowItWorks.tsx, Features.tsx, LiveDemo.tsx, PromptInput.tsx, CreationProgress.tsx, AgentPreview.tsx, AgentHeader.tsx, AgentStats.tsx, LiveLog.tsx, AgentChat.tsx, SolanaIdentity.tsx, AgentCard.tsx, AgentFilters.tsx, MarketplaceView.tsx, MyAgentsView.tsx, lib/utils.ts
+
+Stage Summary:
+- Complete minimalist dark theme applied across entire project
+- Zero neon/glow/gradient effects remaining
+- Zero lint errors, clean compilation (GET / 200)
+- All functionality preserved, only visual styling changed

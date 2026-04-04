@@ -124,7 +124,7 @@ export default function AgentChat({ agentId }: AgentChatProps) {
     >
       {/* Header */}
       <div className="flex items-center gap-2 p-4 border-b border-agentfi-border">
-        <Bot className="size-4 text-agentfi-purple" />
+        <Bot className="size-4 text-zinc-400" />
         <h2 className="text-sm font-semibold text-agentfi-text">
           Chat with Agent
         </h2>
@@ -154,7 +154,7 @@ export default function AgentChat({ agentId }: AgentChatProps) {
                   {msg.role === 'user' ? (
                     <User className="size-3 text-agentfi-text-muted" />
                   ) : (
-                    <Bot className="size-3 text-agentfi-purple" />
+                    <Bot className="size-3 text-zinc-400" />
                   )}
                   <span className="text-xs text-agentfi-text-muted">
                     {msg.role === 'user' ? 'You' : 'Agent'}
@@ -165,7 +165,7 @@ export default function AgentChat({ agentId }: AgentChatProps) {
                 <div
                   className={`p-3 rounded-2xl text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-purple-600/20 border border-purple-600/30 rounded-br-md text-agentfi-text'
+                      ? 'bg-zinc-800 border border-zinc-700 rounded-br-md text-agentfi-text'
                       : 'bg-agentfi-bg border border-agentfi-border rounded-bl-md text-agentfi-text'
                   }`}
                 >
@@ -189,7 +189,7 @@ export default function AgentChat({ agentId }: AgentChatProps) {
                           <Badge
                             key={tool}
                             variant="secondary"
-                            className="text-[10px] px-1.5 py-0 bg-agentfi-card border-agentfi-border text-agentfi-cyan"
+                            className="text-[10px] px-1.5 py-0 bg-agentfi-card border-agentfi-border text-zinc-400"
                           >
                             {tool}
                           </Badge>
@@ -260,12 +260,12 @@ export default function AgentChat({ agentId }: AgentChatProps) {
           onKeyDown={handleKeyDown}
           placeholder="Ask your agent..."
           disabled={isTyping}
-          className="flex-1 rounded-xl bg-agentfi-bg border-agentfi-border text-agentfi-text placeholder:text-agentfi-text-muted text-sm focus-visible:ring-agentfi-purple/30 focus-visible:border-agentfi-purple/50"
+          className="flex-1 rounded-xl bg-agentfi-bg border-agentfi-border text-agentfi-text placeholder:text-agentfi-text-muted text-sm focus-visible:ring-zinc-600 focus-visible:border-zinc-600"
         />
         <Button
           onClick={handleSend}
           disabled={!input.trim() || isTyping}
-          className="rounded-xl bg-agentfi-purple hover:bg-agentfi-purple/90 text-white px-4"
+          className="rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 px-4"
           size="icon"
         >
           <Send className="size-4" />

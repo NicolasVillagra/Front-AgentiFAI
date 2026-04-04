@@ -15,7 +15,7 @@ export function GradientBorder({
 }: GradientBorderProps) {
   if (active) {
     return (
-      <div className={cn('animated-gradient-border', className)}>
+      <div className={cn('border border-zinc-600 rounded-2xl', className)}>
         <div className="relative z-10 rounded-2xl">{children}</div>
       </div>
     );

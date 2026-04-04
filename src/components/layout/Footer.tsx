@@ -69,7 +69,7 @@ export function Footer() {
               {/* Twitter / X */}
               <a
                 href="#"
-                className="flex items-center justify-center size-9 rounded-lg bg-agentfi-card border border-agentfi-border text-agentfi-text-secondary hover:text-white hover:border-agentfi-purple/50 transition-all"
+                className="flex items-center justify-center size-9 rounded-lg bg-agentfi-card border border-agentfi-border text-agentfi-text-secondary hover:text-white hover:border-zinc-600 transition-all"
                 aria-label="Twitter"
               >
                 <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
@@ -79,7 +79,7 @@ export function Footer() {
               {/* Discord */}
               <a
                 href="#"
-                className="flex items-center justify-center size-9 rounded-lg bg-agentfi-card border border-agentfi-border text-agentfi-text-secondary hover:text-white hover:border-agentfi-purple/50 transition-all"
+                className="flex items-center justify-center size-9 rounded-lg bg-agentfi-card border border-agentfi-border text-agentfi-text-secondary hover:text-white hover:border-zinc-600 transition-all"
                 aria-label="Discord"
               >
                 <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
@@ -89,7 +89,7 @@ export function Footer() {
               {/* GitHub */}
               <a
                 href="#"
-                className="flex items-center justify-center size-9 rounded-lg bg-agentfi-card border border-agentfi-border text-agentfi-text-secondary hover:text-white hover:border-agentfi-purple/50 transition-all"
+                className="flex items-center justify-center size-9 rounded-lg bg-agentfi-card border border-agentfi-border text-agentfi-text-secondary hover:text-white hover:border-zinc-600 transition-all"
                 aria-label="GitHub"
               >
                 <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">

@@ -22,7 +22,7 @@ export default function AgentCard({ agent, onUse, onViewDetails }: AgentCardProp
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
       whileHover={{ scale: 1.02, y: -4 }}
-      className="glass-card p-5 flex flex-col cursor-pointer transition-colors hover:border-purple-500/20"
+      className="glass-card p-5 flex flex-col cursor-pointer transition-colors hover:border-zinc-600"
       onClick={onViewDetails}
     >
       {/* Top row: Name + Risk Badge */}
@@ -61,7 +61,7 @@ export default function AgentCard({ agent, onUse, onViewDetails }: AgentCardProp
           <Star className="size-3.5 fill-amber-400 text-amber-400" />
           {agent.rating}
         </span>
-        <span className="text-agentfi-cyan font-medium">
+        <span className="text-zinc-400 font-medium">
           {agent.pricePerUse} SOL/use
         </span>
       </div>
@@ -74,7 +74,7 @@ export default function AgentCard({ agent, onUse, onViewDetails }: AgentCardProp
         <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
           <Button
             size="sm"
-            className="bg-purple-600 hover:bg-purple-500 text-white text-sm px-3 py-1.5 rounded-lg h-8"
+            className="bg-white text-zinc-900 hover:bg-zinc-200 text-sm px-3 py-1.5 rounded-lg h-8"
             onClick={onUse}
           >
             Use Agent

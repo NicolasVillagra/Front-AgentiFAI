@@ -43,7 +43,7 @@ export default function AgentFilters() {
           placeholder="Search agents..."
           value={marketplaceSearch}
           onChange={(e) => setMarketplaceSearch(e.target.value)}
-          className="pl-10 h-11 bg-agentfi-bg border-agentfi-border text-agentfi-text placeholder:text-agentfi-text-muted focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 rounded-xl"
+          className="pl-10 h-11 bg-agentfi-bg border-agentfi-border text-agentfi-text placeholder:text-agentfi-text-muted focus-visible:border-zinc-500 focus-visible:ring-zinc-500/20 rounded-xl"
         />
       </div>
 
@@ -57,7 +57,7 @@ export default function AgentFilters() {
               onClick={() => setMarketplaceCategory(cat.value)}
               className={`px-3 py-1.5 text-sm rounded-lg border whitespace-nowrap transition-all ${
                 isActive
-                  ? 'bg-purple-600/20 text-purple-400 border-purple-600/30'
+                  ? 'bg-white text-zinc-900 border-white'
                   : 'bg-agentfi-bg text-agentfi-text-secondary border-agentfi-border hover:border-agentfi-text-muted'
               }`}
             >
@@ -88,7 +88,7 @@ export default function AgentFilters() {
           <Switch
             checked={marketplaceVerifiedOnly}
             onCheckedChange={setMarketplaceVerifiedOnly}
-            className="data-[state=checked]:bg-purple-600"
+            className="data-[state=checked]:bg-white"
           />
           <span className="text-sm text-agentfi-text-secondary">Verified only</span>
         </div>

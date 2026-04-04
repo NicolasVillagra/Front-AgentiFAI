@@ -16,48 +16,48 @@ const features = [
     title: 'Autonomous Execution',
     description:
       'Cron-based scheduling runs your agent without you lifting a finger.',
-    iconBg: 'bg-purple-600/20',
-    iconColor: 'text-purple-400',
+    iconBg: 'bg-zinc-800',
+    iconColor: 'text-zinc-400',
   },
   {
     icon: Sparkles,
     title: 'Dynamic Tools',
     description:
       'AI generates custom tools tailored to your agent\'s specific task.',
-    iconBg: 'bg-cyan-600/20',
-    iconColor: 'text-cyan-400',
+    iconBg: 'bg-zinc-800',
+    iconColor: 'text-zinc-400',
   },
   {
     icon: Wallet,
     title: 'Solana Identity',
     description:
       'Every agent has its own wallet and NFT identity on Solana.',
-    iconBg: 'bg-emerald-600/20',
-    iconColor: 'text-emerald-400',
+    iconBg: 'bg-zinc-800',
+    iconColor: 'text-zinc-400',
   },
   {
     icon: Activity,
     title: 'Real-time Dashboard',
     description:
       'Watch your agent work live with real-time logs and activity feed.',
-    iconBg: 'bg-amber-600/20',
-    iconColor: 'text-amber-400',
+    iconBg: 'bg-zinc-800',
+    iconColor: 'text-zinc-400',
   },
   {
     icon: Store,
     title: 'Marketplace Ready',
     description:
       'Publish your agents and let others use them. Earn SOL for every use.',
-    iconBg: 'bg-purple-600/20',
-    iconColor: 'text-purple-400',
+    iconBg: 'bg-zinc-800',
+    iconColor: 'text-zinc-400',
   },
   {
     icon: ShieldCheck,
     title: 'Secure Sandbox',
     description:
       'Tools run in isolated environments with limited permissions.',
-    iconBg: 'bg-red-600/20',
-    iconColor: 'text-red-400',
+    iconBg: 'bg-zinc-800',
+    iconColor: 'text-zinc-400',
   },
 ];
 
@@ -113,7 +113,6 @@ export function Features() {
               <motion.div
                 key={feature.title}
                 variants={cardVariants}
-                whileHover={{ scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 className="glass-card p-6 cursor-default"
               >

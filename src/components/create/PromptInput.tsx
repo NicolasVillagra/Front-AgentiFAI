@@ -108,7 +108,7 @@ export function PromptInput() {
                   className={cn(
                     'min-h-[200px] bg-agentfi-bg border-agentfi-border rounded-xl p-4',
                     'text-agentfi-text resize-none placeholder:text-agentfi-text-muted/60',
-                    'focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20',
+                    'focus-visible:border-zinc-500 focus-visible:ring-zinc-500/20',
                     'text-sm leading-relaxed'
                   )}
                   disabled={internalState !== 'idle'}
@@ -129,7 +129,7 @@ export function PromptInput() {
                   disabled
                   className={cn(
                     'flex items-center gap-2 rounded-xl px-8 py-3 font-semibold text-sm',
-                    'bg-agentfi-border text-agentfi-text-muted cursor-not-allowed',
+                    'bg-zinc-800 text-zinc-500 cursor-not-allowed',
                     'transition-all'
                   )}
                 >
@@ -142,9 +142,7 @@ export function PromptInput() {
                   disabled={!creationPrompt.trim()}
                   className={cn(
                     'flex items-center gap-2 rounded-xl px-8 py-3 font-semibold text-sm',
-                    'bg-gradient-to-r from-purple-600 to-purple-500 text-white',
-                    'glow-purple transition-all',
-                    'hover:from-purple-500 hover:to-purple-400',
+                    'bg-white text-zinc-900 hover:bg-zinc-200 transition-colors',
                     'disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none'
                   )}
                 >
@@ -240,7 +238,7 @@ export function PromptInput() {
                       href={`https://solscan.io/token/${creationResult.nftMintAddress}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-agentfi-cyan hover:text-agentfi-purple transition-colors"
+                      className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors"
                     >
                       View on Solscan
                       <ExternalLink className="w-3 h-3" />
@@ -272,8 +270,7 @@ export function PromptInput() {
                     onClick={handleViewDashboard}
                     className={cn(
                       'flex-1 flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-sm',
-                      'bg-gradient-to-r from-purple-600 to-purple-500 text-white glow-purple',
-                      'hover:from-purple-500 hover:to-purple-400 transition-all'
+                      'bg-white text-zinc-900 hover:bg-zinc-200 transition-colors'
                     )}
                   >
                     <ArrowRight className="w-4 h-4" />

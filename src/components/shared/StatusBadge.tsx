@@ -23,15 +23,15 @@ const statusConfig: Record<
     pulse: false,
   },
   creating: {
-    dotColor: 'bg-purple-400',
-    bgColor: 'bg-purple-400/10',
-    textColor: 'text-purple-400',
+    dotColor: 'bg-zinc-400',
+    bgColor: 'bg-zinc-800',
+    textColor: 'text-zinc-300',
     pulse: true,
   },
   deploying: {
-    dotColor: 'bg-purple-400',
-    bgColor: 'bg-purple-400/10',
-    textColor: 'text-purple-400',
+    dotColor: 'bg-zinc-400',
+    bgColor: 'bg-zinc-800',
+    textColor: 'text-zinc-300',
     pulse: true,
   },
   failed: {
