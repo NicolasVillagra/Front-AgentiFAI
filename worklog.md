@@ -260,3 +260,28 @@ Stage Summary:
 - macOS-style terminal window with line numbers, auto-scroll, blinking cursor
 - AgentPreview sidebar preserved alongside terminal
 - All existing functionality (idle, creating, complete states) maintained
+
+---
+Task ID: 17
+Agent: Main Coordinator
+Task: Add mocked functionality to AgentPreview + redesign completion card as agent creation (not blockchain tx)
+
+Work Log:
+- Rewrote AgentPreview.tsx completely with 3 interactive states:
+  - **Idle**: Clickable quick-start templates that pre-fill the prompt via Zustand store. Shows agent name, description, tags, success rate. Hover effects with active:scale feedback. "Click a template to pre-fill" hint.
+  - **Creating**: Live phase tracker synced with terminal timing (4 phases: Safety Check → Architecture → Testing → Deploying). Timeline with connecting lines, spinners for active phase, checkmarks for completed. Agent name appears with "Initializing..." and pulsing amber dot. Tools list with Ready badges.
+  - **Complete**: Agent profile card with live status indicator (green pulsing dot). Simulated live activity feed that auto-generates new events every 4 seconds (execution, success, info). Pause/resume toggle for the feed. Risk level, schedule, tools count. Active tools list.
+- Rewrote PromptInput.tsx completion state — removed blockchain transaction aesthetics (wallet address, NFT link, Solscan link). Replaced with:
+  - Hero section: Large bot avatar with spring animation, agent name with sparkles, "Running on Solana" live indicator
+  - Agent Capabilities card: Description + 3-column tool grid with icons, descriptions, "Tested & active" badges
+  - Configuration card: 3-column grid showing Risk Level, Schedule, Tools count with icons
+  - "Open Dashboard" + "Create Another" actions
+  - Sidebar preview (CompletePreview) still shows alongside with live activity feed
+- All transitions staggered with Framer Motion delays for polished feel
+
+Files modified: src/components/create/AgentPreview.tsx, src/components/create/PromptInput.tsx
+
+Stage Summary:
+- AgentPreview fully interactive: clickable templates, phase tracker, live activity feed
+- Completion card redesigned as agent creation celebration, not blockchain tx receipt
+- Zero lint errors, clean compilation verified
