@@ -1,0 +1,131 @@
+'use client';
+
+import { useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useAgentStore } from '@/store/agentStore';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { Hero } from '@/components/landing/Hero';
+import { HowItWorks } from '@/components/landing/HowItWorks';
+import { Features } from '@/components/landing/Features';
+import { LiveDemo } from '@/components/landing/LiveDemo';
+import { PromptInput } from '@/components/create/PromptInput';
+import { DashboardView } from '@/components/dashboard/DashboardView';
+import MarketplaceView from '@/components/marketplace/MarketplaceView';
+import MyAgentsView from '@/components/marketplace/MyAgentsView';
+
+// -----------------------------------------------------------
+// Landing Page
+// -----------------------------------------------------------
+function LandingPage() {
+  return (
+    <div className="relative">
+      <Hero />
+      <HowItWorks />
+      <Features />
+      <LiveDemo />
+    </div>
+  );
+}
+
+// -----------------------------------------------------------
+// Page transition variants
+// -----------------------------------------------------------
+const pageVariants = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
+  exit: { opacity: 0, y: -12, transition: { duration: 0.15 } },
+};
+
+// -----------------------------------------------------------
+// Main App
+// -----------------------------------------------------------
+export default function Home() {
+  const { currentView } = useAgentStore();
+
+  // Scroll to top when view changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentView]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-agentfi-bg">
+      <Navbar />
+
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentView}
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            className={currentView === 'landing' ? 'grid-pattern' : ''}
+          >
+            {currentView === 'landing' && <LandingPage />}
+            {currentView === 'create' && <CreatePage />}
+            {currentView === 'dashboard' && <DashboardPage />}
+            {currentView === 'marketplace' && <MarketplacePage />}
+            {currentView === 'my-agents' && <MyAgentsPage />}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+// -----------------------------------------------------------
+// Create Agent Page
+// -----------------------------------------------------------
+function CreatePage() {
+  return (
+    <div className="min-h-screen pt-24 pb-12 px-4">
+      <div className="max-w-6xl mx-auto">
+        <PromptInput />
+      </div>
+    </div>
+  );
+}
+
+// -----------------------------------------------------------
+// View Wrappers
+// -----------------------------------------------------------
+function DashboardPage() {
+  const { selectedAgentId, setCurrentView } = useAgentStore();
+
+  if (!selectedAgentId) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="glass-card p-8 text-center max-w-md">
+          <p className="text-agentfi-text-secondary mb-4">No agent selected.</p>
+          <button
+            onClick={() => setCurrentView('my-agents')}
+            className="px-4 py-2 rounded-xl bg-purple-600 text-white text-sm font-medium hover:bg-purple-500 transition-colors"
+          >
+            Go to My Agents
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return <DashboardView agentId={selectedAgentId} />;
+}
+
+function MarketplacePage() {
+  return (
+    <div className="min-h-screen">
+      <MarketplaceView />
+    </div>
+  );
+}
+
+function MyAgentsPage() {
+  return (
+    <div className="min-h-screen">
+      <MyAgentsView />
+    </div>
+  );
+}

@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id              String   @id @default(cuid())
+  ownerWallet     String
+  name            String
+  description     String
+  personality     String   @default("professional")
+  schedule        String   @default("*/30 * * * * *")
+  status          String   @default("creating")
+  solanaPublicKey String   @default("")
+  nftMintAddress  String?
+  riskLevel       String   @default("medium")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tools         AgentTool[]
+  executionLogs ExecutionLog[]
+  chatMessages  ChatMessage[]
+}
+
+model AgentTool {
+  id          String @id @default(cuid())
+  agentId     String
+  name        String
+  description String
+  tested      Boolean @default(false)
+
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+}
+
+model ExecutionLog {
+  id            String   @id @default(cuid())
+  agentId       String
+  startedAt     DateTime @default(now())
+  finishedAt    DateTime?
+  status        String   @default("running")
+  resultSummary String?
+  error         String?
+  tokensUsed    Int?
+
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  agentId   String
+  role      String   @default("user")
+  content   String
+  toolsUsed String?
+  createdAt DateTime @default(now())
+
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+}
