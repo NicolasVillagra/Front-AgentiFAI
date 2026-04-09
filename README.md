@@ -580,3 +580,4 @@ The app runs on **port 3000** by default. The WebSocket service runs on **port 3
 - **Primary CTA:** White background with zinc-900 text
 - **Animations:** Framer Motion throughout (entrance, layout, hover, transitions)
 - **Typography:** Geist Sans (body) + Geist Mono (code)
+a
