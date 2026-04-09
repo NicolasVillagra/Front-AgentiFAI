@@ -16,6 +16,7 @@ import MyAgentsView from '@/components/marketplace/MyAgentsView';
 import { DocsView } from '@/components/docs/DocsView';
 import { UserDashboardView } from '@/components/user-dashboard/UserDashboardView';
 import EscrowView from '@/components/escrow/EscrowView';
+import { ExecutionDetailView } from '@/components/execution-detail/ExecutionDetailView';
 
 // -----------------------------------------------------------
 // Landing Page
@@ -75,6 +76,7 @@ export default function Home() {
             {currentView === 'docs' && <DocsPage />}
             {currentView === 'settings' && <SettingsPage />}
             {currentView === 'escrow' && <EscrowPage />}
+            {currentView === 'execution-detail' && <ExecutionDetailPage />}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -152,4 +154,8 @@ function SettingsPage() {
 
 function EscrowPage() {
   return <EscrowView />;
+}
+
+function ExecutionDetailPage() {
+  return <ExecutionDetailView />;
 }

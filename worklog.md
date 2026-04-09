@@ -751,3 +751,30 @@ Stage Summary:
 - Table columns: status badge, agent name+id, model, tokens, cost, duration, timestamp
 - DevOps/observability feel with dark theme matching existing AgentFi design
 - Route: / → click Analytics in navbar
+
+---
+Task ID: 2
+Agent: main
+Task: Create Execution Detail view (AppView: 'execution-detail') — AI agent run debugging experience
+
+Work Log:
+- Added 'execution-detail' to AppView union type in types/index.ts
+- Added selectedExecutionId + setSelectedExecution to Zustand agentStore (auto-navigates to 'execution-detail' on set)
+- Created src/components/execution-detail/ExecutionDetailView.tsx with:
+  - Summary card: execution ID, agent name, status, model, tokens, cost, duration, timestamps, agent ID
+  - Execution timeline with 7+ steps per execution (init, LLM, tool_call, result, error)
+  - Each step: expandable with input/output code blocks, terminal-style colored logs
+  - 2 rich mock executions: SolanaTrader Pro (full success flow) and DeFi Monitor (failure flow)
+  - Default execution template for all other IDs
+  - Full Logs collapsible section aggregating all step logs
+  - Code blocks with copy button
+  - Status badges (success/failed/running/warning) with appropriate colors
+  - Back button to return to Dashboard
+- Updated page.tsx: import + ExecutionDetailPage wrapper + conditional render
+- Updated Analytics table: rows are clickable, clicking navigates to execution-detail via store
+- Lint: 0 errors, dev server compiles
+
+Stage Summary:
+- Execution Detail view accessible from Analytics table (click any row) or via store
+- DevOps debugging feel: timeline, terminal logs, expandable tool calls, JSON I/O
+- Two distinct mock scenarios: successful trade execution vs failed risk assessment

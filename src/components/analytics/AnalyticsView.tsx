@@ -12,6 +12,7 @@ import {
   Filter,
   Download,
   RefreshCw,
+  ExternalLink,
 } from 'lucide-react';
 import {
   Card,
@@ -52,6 +53,7 @@ import {
   Bar,
   BarChart,
 } from 'recharts';
+import { useAgentStore } from '@/store/agentStore';
 
 // ============================================================
 // Types
@@ -246,6 +248,7 @@ export function AnalyticsContent() {
   const [timeRange, setTimeRange] = useState('7d');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [agentFilter, setAgentFilter] = useState<string>('all');
+  const { setSelectedExecution } = useAgentStore();
 
   const filteredExecutions = MOCK_EXECUTIONS.filter((e) => {
     if (statusFilter !== 'all' && e.status !== statusFilter) return false;
@@ -545,13 +548,17 @@ export function AnalyticsContent() {
                 </TableHeader>
                 <TableBody>
                   {filteredExecutions.map((exec) => (
-                    <TableRow key={exec.id} className="border-agentfi-border/50 hover:bg-agentfi-border/20 transition-colors">
+                    <TableRow
+                      key={exec.id}
+                      className="border-agentfi-border/50 hover:bg-agentfi-border/20 transition-colors cursor-pointer group"
+                      onClick={() => setSelectedExecution(exec.id)}
+                    >
                       <TableCell>
                         <StatusBadge status={exec.status} />
                       </TableCell>
                       <TableCell>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-medium text-agentfi-text">{exec.agentName}</span>
+                        <div className="flex items-center gap-1.5 flex-col items-start">
+                          <span className="text-sm font-medium text-agentfi-text group-hover:text-white transition-colors">{exec.agentName}</span>
                           <span className="text-[10px] text-agentfi-text-muted font-mono">{exec.id}</span>
                         </div>
                       </TableCell>

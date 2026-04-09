@@ -14,6 +14,10 @@ interface AgentStore {
   setSelectedAgent: (agentId: string) => void;
   clearSelection: () => void;
 
+  // Execution detail
+  selectedExecutionId: string | null;
+  setSelectedExecution: (executionId: string) => void;
+
   // Agent creation
   creationPrompt: string;
   setCreationPrompt: (prompt: string) => void;
@@ -46,6 +50,10 @@ export const useAgentStore = create<AgentStore>((set) => ({
   selectedAgentId: null,
   setSelectedAgent: (agentId) => set({ selectedAgentId: agentId, currentView: 'dashboard' }),
   clearSelection: () => set({ selectedAgentId: null }),
+
+  // Execution detail
+  selectedExecutionId: null,
+  setSelectedExecution: (executionId) => set({ selectedExecutionId: executionId, currentView: 'execution-detail' }),
 
   // Agent creation
   creationPrompt: '',
