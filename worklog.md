@@ -827,3 +827,27 @@ Stage Summary:
 - Dashboard sidebar now has 8 tabs total
 - No more standalone AppView routes for transactions/escrow
 - Files modified: types/index.ts, page.tsx, Navbar.tsx, UserDashboardView.tsx, TransactionsView.tsx, EscrowView.tsx
+---
+Task ID: 3
+Agent: Main Agent
+Task: Create Agent Public Page (AppView: 'agent-public') — SaaS-style product page
+
+Work Log:
+- Read current project files: types/index.ts, page.tsx, Navbar.tsx, agentStore.ts, useMarketplace.ts
+- Added 'agent-public' to AppView union in types/index.ts
+- Created src/components/agent-public/AgentPublicView.tsx with full SaaS product page design
+- Updated page.tsx with import, route condition, and AgentPublicPage wrapper
+- Ran ESLint — all checks passed, dev server compiles cleanly
+
+Stage Summary:
+- AgentPublicView component built with 5 sections:
+  1. **Hero Section**: Gradient background, agent name (gradient text), tagline, rating row (stars + count + uses), description, tags, category/risk/model badges, sticky CTA card with price, "Use Agent" + "Try in Playground" buttons, quick stats
+  2. **Stats Bar**: Total Uses (28,470), Active Users (1,240), Uptime (99.7%), Avg Response (1.2s)
+  3. **Features Section**: 5 feature cards in 2-col grid, integrated tools pills
+  4. **Reviews Section**: 6 mock reviews with rating breakdown bar chart, summary cards, show more/less toggle, helpful voting
+  5. **Creator Section**: Verified creator card with avatar, wallet, agents count, avg rating
+  6. **Bottom CTA**: "Ready to use?" with Use Agent Now + View Docs buttons
+- Mock data for SOL Price Guardian agent (from marketplace) with rich reviews
+- Back to Marketplace navigation link
+- Files modified: types/index.ts, page.tsx
+- Files created: src/components/agent-public/AgentPublicView.tsx

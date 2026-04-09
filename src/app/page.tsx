@@ -17,6 +17,7 @@ import { DocsView } from '@/components/docs/DocsView';
 import { UserDashboardView } from '@/components/user-dashboard/UserDashboardView';
 import { ExecutionDetailView } from '@/components/execution-detail/ExecutionDetailView';
 import { PlaygroundView } from '@/components/playground/PlaygroundView';
+import AgentPublicView from '@/components/agent-public/AgentPublicView';
 
 // -----------------------------------------------------------
 // Landing Page
@@ -79,6 +80,7 @@ export default function Home() {
             {currentView === 'settings' && <SettingsPage />}
             {currentView === 'execution-detail' && <ExecutionDetailPage />}
             {currentView === 'playground' && <PlaygroundPage />}
+            {currentView === 'agent-public' && <AgentPublicPage />}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -160,4 +162,8 @@ function ExecutionDetailPage() {
 
 function PlaygroundPage() {
   return <PlaygroundView />;
+}
+
+function AgentPublicPage() {
+  return <AgentPublicView />;
 }
