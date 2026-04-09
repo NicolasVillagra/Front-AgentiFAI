@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Bot, Menu, Zap } from 'lucide-react';
+import { Bot, Menu, Zap, BookOpen, LayoutDashboard, Shield } from 'lucide-react';
 import { useAgentStore } from '@/store/agentStore';
 import { WalletButton } from '@/components/shared/WalletButton';
 import {
@@ -30,9 +30,12 @@ export function Navbar() {
   const navLinks = [
     { label: 'Marketplace', view: 'marketplace' as const },
     { label: 'My Agents', view: 'my-agents' as const },
+    { label: 'Escrow', view: 'escrow' as const, icon: Shield },
+    { label: 'Docs', view: 'docs' as const, icon: BookOpen },
+    { label: 'Dashboard', view: 'settings' as const, icon: LayoutDashboard },
   ];
 
-  const handleNavClick = (view: 'marketplace' | 'my-agents') => {
+  const handleNavClick = (view: 'marketplace' | 'my-agents' | 'escrow' | 'docs' | 'settings') => {
     setCurrentView(view);
     setMobileOpen(false);
   };
@@ -111,19 +114,23 @@ export function Navbar() {
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-2 px-4 mt-4">
-                {navLinks.map((link) => (
-                  <button
-                    key={link.view}
-                    onClick={() => handleNavClick(link.view)}
-                    className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      currentView === link.view
-                        ? 'bg-zinc-800 text-white'
-                        : 'text-agentfi-text-secondary hover:text-white hover:bg-agentfi-card'
-                    }`}
-                  >
-                    {link.label}
-                  </button>
-                ))}
+                {navLinks.map((link) => {
+                  const Icon = 'icon' in link ? link.icon : undefined;
+                  return (
+                    <button
+                      key={link.view}
+                      onClick={() => handleNavClick(link.view)}
+                      className={`flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                        currentView === link.view
+                          ? 'bg-zinc-800 text-white'
+                          : 'text-agentfi-text-secondary hover:text-white hover:bg-agentfi-card'
+                      }`}
+                    >
+                      {Icon && <Icon className="size-4 shrink-0" />}
+                      {link.label}
+                    </button>
+                  );
+                })}
                 <div className="border-t border-agentfi-border my-2" />
                 <button
                   onClick={handleCreateClick}
