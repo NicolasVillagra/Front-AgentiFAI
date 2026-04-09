@@ -520,3 +520,118 @@ Stage Summary:
 - scroll-mt-20 enables correct scroll positioning with sticky header
 - Section components use staggered delays for polished entrance animations
 - Zero lint errors, clean compilation
+
+---
+Task ID: 27
+Agent: frontend-styling-expert
+Task: Improve docs section visual design (Stripe-level polish)
+
+Work Log:
+- Read worklog.md and all 5 docs component files to understand current state
+- Studied globals.css to match existing dark minimal theme design system
+- Rewrote 5 shared docs components with significant visual improvements:
+
+**DocsView.tsx improvements:**
+- Added fixed 2px reading progress bar at very top (gradient amber→emerald), updates on scroll via custom useReadingProgress hook
+- Added 2px gradient accent line below sticky header (amber→emerald→transparent fade)
+- Added decorative gradient accent bar (3px, amber→emerald rounded-full) above page title
+- Improved page title: larger responsive sizing (3xl→4xl→2.5rem on lg), tighter tracking, better leading
+- Enhanced Prev/Next navigation: icon containers with borders, uppercase tracking-wider labels, subtle gradient shimmer overlays on hover (amber for prev, emerald for next), bg-agentfi-card/30 base with hover bg-agentfi-card/60
+- Polished footer: "Back to AgentFi" with icon container + border, "Back to top" with upward arrow animation on hover, better spacing and divider styling
+- Improved TableOfContents: wider (w-52), items now have small dot indicators that highlight amber on hover, better spacing
+- Added useCallback for handleSelectPage to prevent unnecessary re-renders
+
+**DocsSidebar.tsx improvements:**
+- Replaced animated Framer Motion layoutId background highlight with clean left accent border (3px gradient amber→emerald bar) for active state
+- Active items: subtle bg-white/[0.04] background + white text + left gradient bar with h-5 and rounded-full
+- Added section dividers between nav groups (border-t with reduced opacity)
+- Premium version badge: gradient background (amber→emerald at 10% opacity) with amber border and amber text
+- Refined Discord CTA: larger icon container with hover state, ExternalLink icon, group hover transitions on all elements
+- Removed framer-motion dependency (simpler, lighter)
+- Wider icons (15px), better letter-spacing on group titles
+
+**Callout.tsx improvements:**
+- Added 3px left color accent border (border-l-[3px]) with variant-specific colors
+- Gradient backgrounds: each variant uses gradient-to-br from color-950/30 to zinc-900/40
+- Icon container: size-7 rounded-lg with colored background at 10% opacity (bg-amber-400/10, etc.)
+- Improved border opacity and color matching per variant
+- Slightly lighter title text (300 instead of 400) for better hierarchy
+- Removed framer-motion dependency (simpler)
+- Added config properties: borderClass, iconBgClass for fine-grained variant control
+
+**CodeBlock.tsx improvements:**
+- Enhanced title bar: gradient background (zinc-900/80 to zinc-900/40), vertical separator between traffic lights and filename
+- Subtle shadow-lg shadow-black/20 on container for depth
+- Refined traffic lights: smaller (10px), slightly more visible at 60% opacity
+- Better language badge: pill-shaped with bg-zinc-800/80 and border-zinc-800
+- Copy button: animated text swap using Framer Motion AnimatePresence (scale + opacity), emerald-themed copied state
+- Refined line number styling: slightly more padding, darker color (#27272A), negative letter-spacing
+- Deeper code background (#0a0a0c vs #0c0c0e), improved border (zinc-800)
+- Increased my-6 spacing, larger py-2.5 title bar
+
+**DocsBreadcrumbs.tsx improvements:**
+- Home button: size-6 rounded-md container with hover:bg-white/[0.04] transition
+- Active page indicator: subtle bg-white/[0.04] pill background + px-1.5 py-0.5 padding
+- Intermediate items: same hover pill effect
+- Better sizing: 13px text, 1.5 gap between items
+- Chevron separators: reduced opacity (40%) for visual hierarchy
+- All transitions use duration-200 for smooth feel
+- Added cn utility import for cleaner class merging
+
+Files modified:
+- src/components/docs/DocsView.tsx
+- src/components/docs/DocsSidebar.tsx
+- src/components/docs/Callout.tsx
+- src/components/docs/CodeBlock.tsx
+- src/components/docs/DocsBreadcrumbs.tsx
+
+Stage Summary:
+- All 5 docs shared components visually upgraded to Stripe-level polish
+- Reading progress indicator, gradient accents, and hover animations added throughout
+- All existing props and functionality preserved (no breaking changes)
+- Zero lint errors, dev server compiles cleanly (GET / 200)
+- No doc page files modified (only shared components)
+
+---
+Task ID: 3
+Agent: full-stack-developer
+Task: Add AI clarification step during agent creation
+
+Work Log:
+- Read worklog.md and existing PromptInput.tsx, AgentPreview.tsx, globals.css to understand codebase
+- Created `/src/app/api/analyze-prompt/route.ts`:
+  - POST endpoint accepting `{ prompt: string }` JSON body
+  - Uses `z-ai-web-dev-sdk` to analyze prompt via AI chat completions
+  - System prompt instructs AI to generate 1-3 clarifying questions with suggestions when prompt is vague/ambiguous
+  - Returns empty questions array when prompt is clear enough
+  - Robust JSON extraction (handles markdown fences, extra text)
+  - Validates response structure before returning
+  - Graceful error handling — returns empty questions on any failure so creation can proceed
+- Modified `/src/components/create/PromptInput.tsx`:
+  - Extended internal state from 3 to 5: `idle → analyzing → clarifying → creating → complete`
+  - **Analyzing state**: Shows a beautiful "AI thinking" card with Brain icon, amber pulsing ring animation, animated dots, and Loader2 spinner
+  - **Clarifying state**: Full ClarificationCard UI with:
+    - Header with MessageSquareQuestion icon, "Clarification Needed" title, answered count badge, back/close button
+    - Questions appearing one by one with Framer Motion staggered animations (0.15s delay between each)
+    - Each QuestionItem has: numbered amber badge, question text, text input with clear button, clickable suggestion pills
+    - Suggestion pills toggle on/off with amber highlight when selected (CheckCircle2 icon)
+    - "Continue with Answers" solid white CTA button
+    - "Proceed with current prompt" subtle text skip link
+  - On "Continue with Answers": appends all provided answers to original prompt, passes enhanced prompt to CreationProgress
+  - On "Proceed Anyway" / skip: passes original prompt unchanged to CreationProgress
+  - AbortController support for cancelling analysis request
+  - All existing functionality preserved (idle textarea, creating terminal, complete celebration card)
+  - Followed design system: glass-card, agentfi-* colors, amber accent for AI states, white CTAs, zinc palette
+
+Files created:
+- src/app/api/analyze-prompt/route.ts
+
+Files modified:
+- src/components/create/PromptInput.tsx
+
+Stage Summary:
+- AI clarification step added between prompt entry and agent creation
+- Beautiful analyzing animation with amber pulsing Brain icon
+- Interactive question UI with suggestion pills and text inputs
+- Graceful fallback: errors or clear prompts skip straight to creation
+- Zero lint errors, clean compilation

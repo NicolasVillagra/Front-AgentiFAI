@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import {
   BookOpen,
   Zap,
@@ -11,9 +10,8 @@ import {
   Code2,
   MessageCircle,
   Bot,
+  ExternalLink,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 
 // -----------------------------------------------------------
@@ -54,12 +52,12 @@ const navGroups: NavGroup[] = [
       {
         id: 'overview',
         label: 'Overview',
-        icon: <BookOpen className="size-3.5" />,
+        icon: <BookOpen className="size-[15px]" />,
       },
       {
         id: 'quickstart',
         label: 'Quick Start',
-        icon: <Zap className="size-3.5" />,
+        icon: <Zap className="size-[15px]" />,
       },
     ],
   },
@@ -69,22 +67,22 @@ const navGroups: NavGroup[] = [
       {
         id: 'api-reference',
         label: 'API Reference',
-        icon: <FileText className="size-3.5" />,
+        icon: <FileText className="size-[15px]" />,
       },
       {
         id: 'authentication',
         label: 'Authentication',
-        icon: <Shield className="size-3.5" />,
+        icon: <Shield className="size-[15px]" />,
       },
       {
         id: 'tools-reference',
         label: 'Tools',
-        icon: <Wrench className="size-3.5" />,
+        icon: <Wrench className="size-[15px]" />,
       },
       {
         id: 'configuration',
         label: 'Configuration',
-        icon: <Settings className="size-3.5" />,
+        icon: <Settings className="size-[15px]" />,
       },
     ],
   },
@@ -94,7 +92,7 @@ const navGroups: NavGroup[] = [
       {
         id: 'sdks',
         label: 'JavaScript & Python',
-        icon: <Code2 className="size-3.5" />,
+        icon: <Code2 className="size-[15px]" />,
       },
     ],
   },
@@ -105,26 +103,24 @@ const navGroups: NavGroup[] = [
 // -----------------------------------------------------------
 export function DocsSidebar({ activePage, onSelectPage }: DocsSidebarProps) {
   return (
-    <aside className="flex flex-col h-screen bg-agentfi-bg-secondary/50 border-r border-agentfi-border sticky top-14">
+    <aside className="flex flex-col h-screen bg-agentfi-bg-secondary/50 border-r border-agentfi-border sticky top-16">
       {/* Logo area */}
-      <div className="px-4 py-4 border-b border-agentfi-border">
+      <div className="px-4 py-5 border-b border-agentfi-border">
         <button
           onClick={() => onSelectPage('overview')}
-          className="flex items-center gap-2.5"
+          className="flex items-center gap-2.5 group"
         >
-          <div className="flex items-center justify-center size-7 rounded-lg bg-white">
+          <div className="flex items-center justify-center size-7 rounded-lg bg-white group-hover:scale-105 transition-transform duration-200">
             <Bot className="size-4 text-zinc-900" />
           </div>
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-agentfi-text">
               AgentFi Docs
             </span>
-            <Badge
-              variant="outline"
-              className="text-[10px] px-1.5 py-0 h-4 border-agentfi-border text-agentfi-text-muted"
-            >
+            {/* Premium version badge */}
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold tracking-wide bg-gradient-to-r from-amber-500/10 to-emerald-500/10 border border-amber-500/20 text-amber-400/90">
               v1.0
-            </Badge>
+            </span>
           </div>
         </button>
       </div>
@@ -132,8 +128,12 @@ export function DocsSidebar({ activePage, onSelectPage }: DocsSidebarProps) {
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto custom-scrollbar py-4 px-3">
         {navGroups.map((group, gi) => (
-          <div key={group.title} className={cn(gi > 0 && 'mt-5')}>
-            <p className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-agentfi-text-muted">
+          <div key={group.title}>
+            {/* Section dividers between groups */}
+            {gi > 0 && (
+              <div className="my-4 mx-2 border-t border-agentfi-border/60" />
+            )}
+            <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-agentfi-text-muted">
               {group.title}
             </p>
             <div className="space-y-0.5">
@@ -145,32 +145,39 @@ export function DocsSidebar({ activePage, onSelectPage }: DocsSidebarProps) {
                     key={item.id}
                     onClick={() => onSelectPage(item.id)}
                     className={cn(
-                      'relative flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-[13px] font-medium transition-all duration-150',
+                      'relative flex items-center gap-2.5 w-full pl-[18px] pr-3 py-[7px] text-[13px] font-medium transition-all duration-200 rounded-r-lg',
                       isActive
                         ? 'text-agentfi-text'
-                        : 'text-agentfi-text-secondary hover:text-agentfi-text hover:bg-white/[0.03]'
+                        : 'text-agentfi-text-secondary hover:text-agentfi-text hover:bg-white/[0.02]'
                     )}
                   >
-                    {/* Animated active indicator */}
-                    {isActive && (
-                      <motion.div
-                        layoutId="docs-sidebar-active"
-                        className="absolute inset-0 rounded-lg bg-white/[0.06] border border-white/[0.08]"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 400,
-                          damping: 30,
-                        }}
-                      />
-                    )}
+                    {/* Active left accent bar */}
+                    <div
+                      className={cn(
+                        'absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full transition-all duration-300',
+                        isActive
+                          ? 'h-5 bg-gradient-to-b from-amber-400 to-emerald-400'
+                          : 'h-0 bg-transparent'
+                      )}
+                    />
 
                     <span className={cn(
-                      'relative z-10 transition-colors',
+                      'transition-colors duration-200',
                       isActive ? 'text-agentfi-text' : 'text-agentfi-text-muted'
                     )}>
                       {item.icon}
                     </span>
-                    <span className="relative z-10">{item.label}</span>
+                    <span className={cn(
+                      'transition-colors duration-200',
+                      isActive && 'text-white'
+                    )}>
+                      {item.label}
+                    </span>
+
+                    {/* Active background */}
+                    {isActive && (
+                      <div className="absolute inset-0 rounded-r-lg bg-white/[0.04]" />
+                    )}
                   </button>
                 );
               })}
@@ -181,19 +188,20 @@ export function DocsSidebar({ activePage, onSelectPage }: DocsSidebarProps) {
 
       {/* Footer */}
       <div className="px-3 pb-4">
-        <Separator className="mb-3 bg-agentfi-border" />
-
         {/* Discord CTA */}
-        <button className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-lg border border-agentfi-border hover:border-zinc-500 transition-all duration-150 group">
-          <div className="flex items-center justify-center size-7 rounded-md bg-agentfi-border/30 group-hover:bg-agentfi-border/50 transition-colors">
-            <MessageCircle className="size-3.5 text-agentfi-text-muted group-hover:text-agentfi-text transition-colors" />
+        <button className="group flex items-center gap-3 w-full px-3 py-3 rounded-xl border border-agentfi-border hover:border-zinc-600 transition-all duration-300 bg-agentfi-card/30 hover:bg-agentfi-card/60">
+          <div className="flex items-center justify-center size-8 rounded-lg bg-zinc-800/80 group-hover:bg-zinc-700/80 transition-colors duration-300">
+            <MessageCircle className="size-3.5 text-agentfi-text-muted group-hover:text-white transition-colors duration-300" />
           </div>
-          <div className="text-left">
-            <p className="text-xs font-medium text-agentfi-text">Join Discord</p>
-            <p className="text-[10px] text-agentfi-text-muted">
+          <div className="text-left flex-1 min-w-0">
+            <p className="text-xs font-medium text-agentfi-text-secondary group-hover:text-white transition-colors duration-300">
+              Join Discord
+            </p>
+            <p className="text-[10px] text-agentfi-text-muted leading-tight mt-0.5">
               Get help from the team
             </p>
           </div>
+          <ExternalLink className="size-3 text-agentfi-text-muted/50 group-hover:text-agentfi-text-muted transition-colors duration-300" />
         </button>
       </div>
     </aside>
