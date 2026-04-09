@@ -9,6 +9,7 @@ import {
   Settings,
   Menu,
   BarChart3,
+  UserCircle,
 } from 'lucide-react';
 import {
   Sheet,
@@ -23,11 +24,12 @@ import { ApiKeysContent } from '@/components/api-keys/ApiKeysView';
 import { BillingContent } from '@/components/billing/BillingView';
 import { SettingsContent } from './SettingsContent';
 import { AnalyticsContent } from '@/components/analytics/AnalyticsView';
+import { ProfileContent } from '@/components/profile/ProfileContent';
 
 // -----------------------------------------------------------
 // Tab definitions
 // -----------------------------------------------------------
-type TabId = 'overview' | 'analytics' | 'api-keys' | 'billing' | 'settings';
+type TabId = 'overview' | 'profile' | 'analytics' | 'api-keys' | 'billing' | 'settings';
 
 interface TabDef {
   id: TabId;
@@ -46,6 +48,13 @@ const tabs: TabDef[] = [
     description: 'View your account summary and activity.',
   },
   {
+    id: 'profile',
+    label: 'Profile',
+    icon: <UserCircle className="h-4 w-4" />,
+    title: 'Profile',
+    description: 'Your wallet, stats, and recent activity.',
+  },
+    {
     id: 'analytics',
     label: 'Analytics',
     icon: <BarChart3 className="h-4 w-4" />,
@@ -77,6 +86,7 @@ const tabs: TabDef[] = [
 
 const titleMap: Record<TabId, string> = {
   overview: 'Account Overview',
+  profile: 'Profile',
   analytics: 'Analytics & Usage',
   'api-keys': 'API Keys',
   billing: 'Billing & Usage',
@@ -85,6 +95,7 @@ const titleMap: Record<TabId, string> = {
 
 const descriptionMap: Record<TabId, string> = {
   overview: 'View your account summary and activity.',
+  profile: 'Your wallet, stats, and recent activity.',
   analytics: 'Monitor agent execution metrics, usage, and costs.',
   'api-keys': 'Manage your API keys and access tokens.',
   billing: 'Track your spending, credits, and usage statistics.',
@@ -189,6 +200,8 @@ function TabContent({ activeTab }: { activeTab: TabId }) {
   switch (activeTab) {
     case 'overview':
       return <AccountOverview />;
+    case 'profile':
+      return <ProfileContent />;
     case 'analytics':
       return <AnalyticsContent />;
     case 'api-keys':
