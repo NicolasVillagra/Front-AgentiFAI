@@ -104,7 +104,7 @@ export interface ChatMessage {
 // -----------------------------------------------------------
 // Navigation (client-side routing)
 // -----------------------------------------------------------
-export type AppView = 'landing' | 'create' | 'dashboard' | 'marketplace' | 'my-agents';
+export type AppView = 'landing' | 'create' | 'dashboard' | 'marketplace' | 'my-agents' | 'docs' | 'settings' | 'escrow';
 
 // -----------------------------------------------------------
 // WebSocket Messages

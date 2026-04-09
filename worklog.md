@@ -285,3 +285,194 @@ Stage Summary:
 - AgentPreview fully interactive: clickable templates, phase tracker, live activity feed
 - Completion card redesigned as agent creation celebration, not blockchain tx receipt
 - Zero lint errors, clean compilation verified
+
+---
+Task ID: 20
+Agent: Main Coordinator
+Task: Recreate lost AgentConfig dashboard component
+
+Work Log:
+- Read worklog.md Task ID 20 specs and globals.css color palette
+- Studied existing dashboard components (AgentChat, SolanaIdentity, AgentStats, DashboardView) for design patterns
+- Created src/components/dashboard/AgentConfig.tsx with:
+  - **System Prompt Section**: View mode shows line-clamped prompt text; Edit button switches to Textarea with Save/Cancel buttons; clean AnimatePresence transition between modes
+  - **Tools Section**: Collapsible header with "Tools" title + active count Badge (e.g. "2 active"); each tool row shows name, description, Switch toggle, and hover-revealed Trash2 delete button; AnimatePresence for expand/collapse and individual tool removal animations
+  - **Quick Stats**: 3-column grid showing Risk Level (colored badge via getRiskColor), Schedule (human-readable via cronToHuman), and Active Tools count (e.g. "2 / 3")
+  - **Hint text**: "Use the chat to modify your agent's configuration with natural language." with MessageSquare icon
+- Exported AgentConfig component (named + default), AgentConfigData type, AgentToolConfig type
+- Used shadcn/ui: Button, Badge, Textarea, Separator, Switch
+- Used Framer Motion for all animations (card entrance, prompt edit transition, tools expand/collapse, tool item layout animations)
+- Followed exact design system: glass-card, agentfi-* colors, zinc palette only, no indigo/blue
+- Zero lint errors, clean compilation verified
+
+Files created: src/components/dashboard/AgentConfig.tsx
+
+Stage Summary:
+- AgentConfig dashboard panel fully recreated
+- All 4 sections (Prompt, Tools, Quick Stats, Hint) implemented
+- Interactive tool toggle/delete with animated transitions
+- Editable system prompt with clean view/edit mode switch
+- Zero lint errors
+
+---
+Task ID: 25
+Agent: Main Coordinator
+Task: Recreate lost Escrow Dashboard (EscrowView.tsx)
+
+Work Log:
+- Read worklog.md and globals.css color palette to match existing dark minimal theme
+- Studied existing components (MarketplaceView, StatusBadge, lib/utils.ts) for design patterns
+- Created src/components/escrow/EscrowView.tsx with full escrow management dashboard:
+  - **Stats Cards (4)**: Total Locked (Shield, white), Pending (Clock, amber), Released (CheckCircle2, emerald), Cancelled (XCircle, red) — each showing SOL amounts and USD values
+  - **Trust Banner**: Info card with Shield icon explaining on-chain Solana Program escrow protection, "No third-party custody" message, "On-Chain" badge
+  - **Filter Tabs**: Animated filter tabs (All/Pending/Released/Cancelled) with layoutId spring-animated active indicator, per-tab item counts
+  - **7 Mock Escrows**: SOL/USDC Trading Bot, DeFi Yield Optimizer, Arbitrage Scanner, NFT Floor Monitor, Liquidity Provider Agent, Sentiment Analyzer, Meme Coin Scanner — all with accurate amounts, statuses, conditions, addresses, and dates
+  - **EscrowRow (card layout)**: Agent icon (2-letter initials) + agent name + StatusBadge (amber/emerald/red dot with pulse) + time ago. Amount (SOL + USD). Pending rows: white "Release" button + ghost-red "Cancel" button. Non-pending rows: expand/collapse chevron with rotation animation. Expanded details: Purpose, Condition, Release To address, Transaction signature, Created/Updated dates
+  - **Release Dialog**: Dialog with emerald info callout. Shows agent name, amount, release-to address. "Release Funds" button (emerald bg) simulates 2s blockchain tx with Loader2 spinner
+  - **Cancel AlertDialog**: AlertDialog with red danger callout. Shows agent name, refund amount. "Cancel Escrow" button (red bg) simulates 1.5s refund with Loader2 spinner. "Keep Escrow" cancel button
+  - **How It Works Section**: 4-step flow (Fund Agent, Agent Operates, Conditions Met, Funds Released) with icons and descriptions
+  - **State Management**: useState for escrows (release/cancel mutation), active filter, dialog IDs, processingId. useMemo for stats/counts/filtered. useCallback for handlers. AnimatePresence on rows
+- Used shadcn/ui: Button, Badge, Dialog, AlertDialog, Separator
+- Used Framer Motion for entrance animations, layout animations, filter tab indicator, expand/collapse, row transitions
+- Followed exact design system: glass-card, agentfi-* colors, zinc palette, emerald/amber/red status colors, no indigo/blue
+- Zero lint errors in EscrowView.tsx
+
+Files created: src/components/escrow/EscrowView.tsx
+
+Stage Summary:
+- Escrow Dashboard fully recreated with all specified features
+- 7 mock escrows with complete data
+- Interactive release/cancel flow with simulated blockchain transactions and loading states
+- Animated filter tabs, expandable row details, status badges with pulse animations
+- Zero lint errors in the new component
+
+---
+Task ID: 22-24
+Agent: Main Coordinator
+Task: Recreate lost User Dashboard, Billing, and API Keys views
+
+Work Log:
+- Read worklog.md and globals.css to understand existing project patterns and color palette
+- Studied existing components (DashboardView, page.tsx, store/agentStore.ts) for architecture patterns
+- Created 5 files across 3 new directories:
+
+**UserDashboardView.tsx** — Stripe-style settings shell:
+- Left sidebar (w-56) with 4 tabs: Overview, API Keys, Billing, Settings
+- Framer Motion layoutId animated active indicator bar
+- Right content area with tab title + description header
+- AnimatePresence for smooth tab transitions
+- Mobile-responsive Sheet-based hamburger on small screens
+- User chip (initials "AJ" + "Alex Johnson" + "alex@agentfi.dev") at bottom of sidebar
+- titleMap and descriptionMap for each tab
+- Renders: AccountOverview, ApiKeysContent, BillingContent, SettingsContent
+
+**AccountOverview.tsx** — Overview tab content:
+- Welcome card: avatar (initials AJ), "Alex Johnson", email, truncated wallet "7xKp...9m2D", "Member since Nov 2024" badge
+- Quick stats: 4-card grid (Active Agents: 5, Total Executions: 1,247, Credits: 9,833, API Calls: 28.4K)
+- Recent Activity: 5 mock events with colored icons (success, failure, warning, info)
+- Quick Actions: Create Agent, Top up Credits, View Docs buttons
+- Framer Motion staggered entrance animations
+
+**SettingsContent.tsx** — Settings tab:
+- Profile section: Display Name + Email inputs with Save button
+- Notifications section: 4 Switch toggles (Email, Agent alerts, Billing, Marketing)
+- Danger Zone: red-bordered card with "Delete my account" AlertDialog
+- Toast notifications on profile save
+
+**BillingView.tsx** — Full billing dashboard:
+- Exports both BillingView (standalone with header) and BillingContent (content only)
+- BalanceCard: Credits balance (9,833), available vs reserved, USD equivalent, "Top up credits" dialog with $10/$25/$50/$100 presets
+- EstimatedCostCard: Monthly spend ($55.60), projected end-of-month ($83.40), monthly budget progress bar (37% of $150)
+- DailyLimitCard: Daily limit ($14.32 / $25.00), progress bar, LLM tokens + Sandbox time breakdown
+- SpendingChart: 7-day area chart with recharts + ChartContainer, gradient fill, tooltip, totals footer
+- UsageBreakdown: LLM Tokens split (GPT-4o vs Claude 3.5) and Sandbox Time per-agent
+- TransactionsTable: 12 mock transactions (usage/topup/refund/reserved types), filter tabs, expandable rows
+- Framer Motion staggered entrance animations
+
+**ApiKeysView.tsx** — Full API keys management:
+- Exports both ApiKeysView (standalone with header) and ApiKeysContent (content only)
+- Stats bar: 4 cards (Total Keys: 4, Active: 3, Revoked: 1, Created this month: 2)
+- Info banner: Security best practices with amber styling
+- Keys table with columns: Name, Key (masked ****abcd), Created, Last Used, Status, Actions
+- Mobile-responsive card layout for small screens
+- RevealButton: Eye/EyeOff toggle per key
+- CopyButton: Copy with checkmark feedback
+- CreateKeyDialog: Name input, prefix selector (Production/Development/CI-CD), security info
+- SecretRevealDialog: Shows secret ONCE after creation — amber warning, "I have saved my secret key" confirmation, blocks pointer-down-outside
+- RevokeDialog: AlertDialog with red danger callout, explains 401 errors
+- Quick Start Guide: cURL + Node.js code examples in terminal-style windows
+- 4 mock keys (3 active, 1 revoked)
+
+- Used shadcn/ui components: Button, Badge, Sheet, Dialog, Input, Label, Separator, Select, Switch, AlertDialog, Progress, ChartContainer
+- Used Framer Motion for all animations
+- Used recharts + shadcn/ui ChartContainer for charts
+- Followed exact design system: glass-card, agentfi-* colors, zinc palette only, no indigo/blue
+- All new files lint-clean (2 pre-existing lint errors in DocsSearch.tsx are unrelated)
+
+Files created:
+- src/components/user-dashboard/UserDashboardView.tsx
+- src/components/user-dashboard/AccountOverview.tsx
+- src/components/user-dashboard/SettingsContent.tsx
+- src/components/billing/BillingView.tsx
+- src/components/api-keys/ApiKeysView.tsx
+
+Stage Summary:
+- All 5 User Dashboard, Billing, and API Keys view files fully recreated
+- Stripe-style settings shell with 4-tab sidebar navigation
+- Complete billing dashboard with charts, transactions, and usage breakdown
+- Full API key management with create/reveal/revoke dialogs
+- Responsive design with mobile Sheet menu and card layouts
+- Zero new lint errors introduced
+
+---
+Task ID: 21
+Agent: Main Coordinator
+Task: Recreate lost docs system (13 files)
+
+Work Log:
+- Read worklog.md and globals.css to match existing dark minimal theme design system
+- Created directory structure: src/components/docs/ and src/components/docs/pages/
+- Created 13 files total:
+
+**Core Components (6):**
+- DocsView.tsx — Main docs layout with sticky top bar (title + Cmd+K search trigger), left sidebar, right content area with breadcrumbs + AnimatePresence page transitions, mobile Sheet hamburger, footer with "Back to top" and "Support" links
+- DocsSidebar.tsx — Full-height sidebar with 3 grouped sections (Getting Started, API, SDKs), 7 nav items with icons, Framer Motion layoutId animated active indicator, v1.0.0 badge, Discord CTA footer
+- DocsSearch.tsx — Command-K style search modal with fuzzy search across all 7 doc pages by title/description/keywords, keyboard navigation (arrows + Enter), backdrop blur overlay, footer hint bar
+- DocsBreadcrumbs.tsx — Home icon + chevron separators breadcrumb navigation with onClick support
+- Callout.tsx — 5 variants (info/warning/success/tip/danger) with colored left border, icon, background tint, optional title
+- CodeBlock.tsx — macOS-style window header with traffic light dots, filename + language display, react-syntax-highlighter with oneDark theme, copy-to-clipboard with animated check feedback
+
+**Documentation Pages (7):**
+- OverviewPage.tsx — What is AgentFi, 4-step architecture pipeline diagram (Prompt → Guardian → Agent → Deploy), 4 key concepts (Agent, Tools, Execution Logs, Guardian System), 6 feature cards in grid
+- QuickStartPage.tsx — Prerequisites checklist (Node.js, Solana wallet, account), 4 numbered steps with code blocks (install, init, create, monitor/chat), Python alternative example, cURL alternative
+- ApiReferencePage.tsx — 8 expandable endpoint cards (Create Agent, List Agents, Get Agent, Execute Agent, Chat, Get Logs, Get Stats, Delete Agent) with method badges (POST/GET/DELETE), parameter tables, code examples, JSON response examples
+- AuthenticationPage.tsx — API key auth with key management, Solana wallet auth with challenge-response flow code, SDK configuration, 5 security best practices cards, danger callout for key compromise
+- ToolsReferencePage.tsx — 5 built-in tools (get_token_price, execute_swap, get_price_history, get_token_info, send_notification) with expandable cards showing parameters table, request/response JSON examples, custom tools registration section
+- ConfigurationPage.tsx — Full agent options JSON example, 3 risk level cards (Low/Medium/High) with descriptions, 6 common cron schedule patterns, environment variables table with defaults
+- SdksPage.tsx — JavaScript/TypeScript SDK full example (create, list, chat, stream, stats), React hooks example (AgentFiProvider, useAgent, useAgents, useAgentChat), Python async SDK example, 10 SDK features checklist
+
+- Fixed 2 React lint errors in DocsSearch.tsx: removed direct setState in useEffect (replaced with derived safeIndex), removed useCallback with incorrect deps
+- Zero lint errors after fixes, dev server compiles cleanly
+
+Files created:
+- src/components/docs/DocsView.tsx
+- src/components/docs/DocsSidebar.tsx
+- src/components/docs/DocsSearch.tsx
+- src/components/docs/DocsBreadcrumbs.tsx
+- src/components/docs/Callout.tsx
+- src/components/docs/CodeBlock.tsx
+- src/components/docs/pages/OverviewPage.tsx
+- src/components/docs/pages/QuickStartPage.tsx
+- src/components/docs/pages/ApiReferencePage.tsx
+- src/components/docs/pages/AuthenticationPage.tsx
+- src/components/docs/pages/ToolsReferencePage.tsx
+- src/components/docs/pages/ConfigurationPage.tsx
+- src/components/docs/pages/SdksPage.tsx
+
+Stage Summary:
+- Complete docs system recreated with 13 files
+- Full design system adherence (glass-card, agentfi-* colors, zinc palette, no indigo/blue)
+- All 7 documentation pages with comprehensive, well-written content
+- Interactive features: Cmd+K search, expandable endpoint/tool cards, animated sidebar
+- Responsive layout with mobile Sheet sidebar
+- Zero lint errors, clean compilation verified

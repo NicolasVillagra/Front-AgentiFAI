@@ -13,6 +13,9 @@ import { PromptInput } from '@/components/create/PromptInput';
 import { DashboardView } from '@/components/dashboard/DashboardView';
 import MarketplaceView from '@/components/marketplace/MarketplaceView';
 import MyAgentsView from '@/components/marketplace/MyAgentsView';
+import { DocsView } from '@/components/docs/DocsView';
+import { UserDashboardView } from '@/components/user-dashboard/UserDashboardView';
+import EscrowView from '@/components/escrow/EscrowView';
 
 // -----------------------------------------------------------
 // Landing Page
@@ -48,9 +51,11 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentView]);
 
+  const isDocs = currentView === 'docs';
+
   return (
     <div className="min-h-screen flex flex-col bg-agentfi-bg">
-      <Navbar />
+      {!isDocs && <Navbar />}
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
@@ -67,11 +72,14 @@ export default function Home() {
             {currentView === 'dashboard' && <DashboardPage />}
             {currentView === 'marketplace' && <MarketplacePage />}
             {currentView === 'my-agents' && <MyAgentsPage />}
+            {currentView === 'docs' && <DocsPage />}
+            {currentView === 'settings' && <SettingsPage />}
+            {currentView === 'escrow' && <EscrowPage />}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      <Footer />
+      {!isDocs && <Footer />}
     </div>
   );
 }
@@ -128,4 +136,20 @@ function MyAgentsPage() {
       <MyAgentsView />
     </div>
   );
+}
+
+function DocsPage() {
+  return <DocsView />;
+}
+
+function SettingsPage() {
+  return (
+    <div className="min-h-[calc(100vh-4rem)] pt-24">
+      <UserDashboardView />
+    </div>
+  );
+}
+
+function EscrowPage() {
+  return <EscrowView />;
 }
