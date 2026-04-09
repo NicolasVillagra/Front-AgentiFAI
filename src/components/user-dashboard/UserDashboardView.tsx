@@ -8,6 +8,7 @@ import {
   CreditCard,
   Settings,
   Menu,
+  BarChart3,
 } from 'lucide-react';
 import {
   Sheet,
@@ -21,11 +22,12 @@ import { AccountOverview } from './AccountOverview';
 import { ApiKeysContent } from '@/components/api-keys/ApiKeysView';
 import { BillingContent } from '@/components/billing/BillingView';
 import { SettingsContent } from './SettingsContent';
+import { AnalyticsContent } from '@/components/analytics/AnalyticsView';
 
 // -----------------------------------------------------------
 // Tab definitions
 // -----------------------------------------------------------
-type TabId = 'overview' | 'api-keys' | 'billing' | 'settings';
+type TabId = 'overview' | 'analytics' | 'api-keys' | 'billing' | 'settings';
 
 interface TabDef {
   id: TabId;
@@ -42,6 +44,13 @@ const tabs: TabDef[] = [
     icon: <LayoutDashboard className="h-4 w-4" />,
     title: 'Account Overview',
     description: 'View your account summary and activity.',
+  },
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    icon: <BarChart3 className="h-4 w-4" />,
+    title: 'Analytics & Usage',
+    description: 'Monitor agent execution metrics, usage, and costs.',
   },
   {
     id: 'api-keys',
@@ -68,6 +77,7 @@ const tabs: TabDef[] = [
 
 const titleMap: Record<TabId, string> = {
   overview: 'Account Overview',
+  analytics: 'Analytics & Usage',
   'api-keys': 'API Keys',
   billing: 'Billing & Usage',
   settings: 'Settings',
@@ -75,6 +85,7 @@ const titleMap: Record<TabId, string> = {
 
 const descriptionMap: Record<TabId, string> = {
   overview: 'View your account summary and activity.',
+  analytics: 'Monitor agent execution metrics, usage, and costs.',
   'api-keys': 'Manage your API keys and access tokens.',
   billing: 'Track your spending, credits, and usage statistics.',
   settings: 'Manage your account preferences and notifications.',
@@ -178,6 +189,8 @@ function TabContent({ activeTab }: { activeTab: TabId }) {
   switch (activeTab) {
     case 'overview':
       return <AccountOverview />;
+    case 'analytics':
+      return <AnalyticsContent />;
     case 'api-keys':
       return <ApiKeysContent />;
     case 'billing':

@@ -242,7 +242,7 @@ function StatCard({
 // ============================================================
 // Main Component
 // ============================================================
-export function AnalyticsView() {
+export function AnalyticsContent() {
   const [timeRange, setTimeRange] = useState('7d');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [agentFilter, setAgentFilter] = useState<string>('all');
@@ -256,40 +256,30 @@ export function AnalyticsView() {
   const uniqueAgents = Array.from(new Set(MOCK_EXECUTIONS.map(e => e.agentName)));
 
   return (
-    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-agentfi-text tracking-tight">Analytics</h1>
-            <p className="text-sm text-agentfi-text-secondary mt-1">
-              Monitor your agent execution metrics, usage, and costs
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className="bg-agentfi-card border-agentfi-border text-agentfi-text-secondary text-xs h-8 w-[100px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-agentfi-card border-agentfi-border">
-                <SelectItem value="24h">Last 24h</SelectItem>
-                <SelectItem value="7d">Last 7 days</SelectItem>
-                <SelectItem value="30d">Last 30 days</SelectItem>
-                <SelectItem value="90d">Last 90 days</SelectItem>
-              </SelectContent>
-            </Select>
-            <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
-              <RefreshCw className="size-3" />
-              Refresh
-            </button>
-            <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
-              <Download className="size-3" />
-              Export
-            </button>
-          </div>
-        </div>
-
-        {/* Stat Cards */}
+    <div className="space-y-6">
+      {/* Toolbar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3">
+        <Select value={timeRange} onValueChange={setTimeRange}>
+          <SelectTrigger className="bg-agentfi-card border-agentfi-border text-agentfi-text-secondary text-xs h-8 w-[110px]">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent className="bg-agentfi-card border-agentfi-border">
+            <SelectItem value="24h">Last 24h</SelectItem>
+            <SelectItem value="7d">Last 7 days</SelectItem>
+            <SelectItem value="30d">Last 30 days</SelectItem>
+            <SelectItem value="90d">Last 90 days</SelectItem>
+          </SelectContent>
+        </Select>
+        <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
+          <RefreshCw className="size-3" />
+          Refresh
+        </button>
+        <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
+          <Download className="size-3" />
+          Export
+        </button>
+      </div>
+      {/* Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             title="Total Executions"
@@ -610,7 +600,6 @@ export function AnalyticsView() {
             </div>
           </CardContent>
         </Card>
-      </div>
     </div>
   );
 }
