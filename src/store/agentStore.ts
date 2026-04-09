@@ -18,6 +18,10 @@ interface AgentStore {
   selectedExecutionId: string | null;
   setSelectedExecution: (executionId: string) => void;
 
+  // Agent public view
+  selectedPublicAgentId: string | null;
+  setSelectedPublicAgent: (agentId: string) => void;
+
   // Agent creation
   creationPrompt: string;
   setCreationPrompt: (prompt: string) => void;
@@ -54,6 +58,10 @@ export const useAgentStore = create<AgentStore>((set) => ({
   // Execution detail
   selectedExecutionId: null,
   setSelectedExecution: (executionId) => set({ selectedExecutionId: executionId, currentView: 'execution-detail' }),
+
+  // Agent public view
+  selectedPublicAgentId: null,
+  setSelectedPublicAgent: (agentId) => set({ selectedPublicAgentId: agentId, currentView: 'agent-public' }),
 
   // Agent creation
   creationPrompt: '',

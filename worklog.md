@@ -851,3 +851,36 @@ Stage Summary:
 - Back to Marketplace navigation link
 - Files modified: types/index.ts, page.tsx
 - Files created: src/components/agent-public/AgentPublicView.tsx
+
+---
+Task ID: 29
+Agent: Main Coordinator
+Task: Make marketplace agent cards clickable — navigate to dynamic Agent Public Page
+
+Work Log:
+- Read existing files: types/index.ts (AppView already includes 'agent-public'), page.tsx (already imports AgentPublicView), AgentPublicView.tsx (already existed but hardcoded), AgentGrid.tsx (onViewDetails was empty), AgentCard.tsx (already has onViewDetails onClick), agentStore.ts
+- Added `selectedPublicAgentId` and `setSelectedPublicAgent` to agentStore.ts — navigates to 'agent-public' view when called
+- Updated AgentGrid.tsx — wired up `onViewDetails` to call `useAgentStore.getState().setSelectedPublicAgent(agent.id)` so clicking any agent card or "Details" button navigates to the public page
+- Completely rewrote AgentPublicView.tsx to be dynamic:
+  - Created `PUBLIC_AGENTS_DATA` Record with rich data for all 8 marketplace agents (mkt-1 through mkt-8), each with: tagline, longDescription, reviews (3-6 per agent), tools, creator info, stats
+  - Added `generateDefaultData()` fallback for agents not in the data map
+  - Component reads `selectedPublicAgentId` from store and looks up the matching agent data
+  - All sections are fully dynamic: Hero, Stats, Features, Reviews, Creator, Bottom CTA
+  - Stats derived from agent data (totalUses, activeUsers, uptime, avgResponseTime)
+  - Review rating breakdown bars calculated dynamically from reviewCount
+  - "Try in Playground" button navigates to playground view
+  - "View Docs" button navigates to docs view
+  - "Back to Marketplace" button navigates back to marketplace
+  - Empty state shown when no agent is selected
+
+Files modified:
+- src/store/agentStore.ts (added selectedPublicAgentId + setSelectedPublicAgent)
+- src/components/marketplace/AgentGrid.tsx (wired up onViewDetails to navigate)
+- src/components/agent-public/AgentPublicView.tsx (complete rewrite — dynamic agent data)
+
+Stage Summary:
+- Clicking any agent card in the marketplace now navigates to a beautiful SaaS-style public page
+- Each of the 8 marketplace agents has unique rich content (tagline, features, reviews, creator, tools)
+- All sections (Hero, Stats, Features, Reviews, Creator, CTA) render dynamically per agent
+- Navigation buttons work: Back to Marketplace, Try in Playground, View Docs
+- Zero lint errors, clean compilation

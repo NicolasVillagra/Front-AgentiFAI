@@ -4,6 +4,7 @@ import { Bot } from 'lucide-react';
 import AgentCard from './AgentCard';
 import type { MarketplaceAgent } from '@/types';
 import { toast } from 'sonner';
+import { useAgentStore } from '@/store/agentStore';
 
 interface AgentGridProps {
   agents: MarketplaceAgent[];
@@ -52,7 +53,7 @@ export default function AgentGrid({ agents, isLoading }: AgentGridProps) {
             toast.success('Agent activated!');
           }}
           onViewDetails={() => {
-            // Handled by parent via store
+            useAgentStore.getState().setSelectedPublicAgent(agent.id);
           }}
         />
       ))}
