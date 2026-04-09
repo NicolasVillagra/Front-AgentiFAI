@@ -17,6 +17,7 @@ import { DocsView } from '@/components/docs/DocsView';
 import { UserDashboardView } from '@/components/user-dashboard/UserDashboardView';
 import EscrowView from '@/components/escrow/EscrowView';
 import { ExecutionDetailView } from '@/components/execution-detail/ExecutionDetailView';
+import { PlaygroundView } from '@/components/playground/PlaygroundView';
 
 // -----------------------------------------------------------
 // Landing Page
@@ -53,10 +54,12 @@ export default function Home() {
   }, [currentView]);
 
   const isDocs = currentView === 'docs';
+  const isPlayground = currentView === 'playground';
+  const hideChrome = isDocs || isPlayground;
 
   return (
     <div className="min-h-screen flex flex-col bg-agentfi-bg">
-      {!isDocs && <Navbar />}
+      {!hideChrome && <Navbar />}
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
@@ -77,11 +80,12 @@ export default function Home() {
             {currentView === 'settings' && <SettingsPage />}
             {currentView === 'escrow' && <EscrowPage />}
             {currentView === 'execution-detail' && <ExecutionDetailPage />}
+            {currentView === 'playground' && <PlaygroundPage />}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {!isDocs && <Footer />}
+      {!hideChrome && <Footer />}
     </div>
   );
 }
@@ -158,4 +162,8 @@ function EscrowPage() {
 
 function ExecutionDetailPage() {
   return <ExecutionDetailView />;
+}
+
+function PlaygroundPage() {
+  return <PlaygroundView />;
 }
