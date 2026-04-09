@@ -806,3 +806,24 @@ Stage Summary:
   - Summary footer with volume stats and type legend
 - Files modified: types/index.ts, page.tsx, Navbar.tsx
 - Files created: src/components/transactions/TransactionsView.tsx
+---
+Task ID: 2
+Agent: Main Agent
+Task: Move Transactions and Escrow pages into the User Dashboard as tabs
+
+Work Log:
+- Read UserDashboardView.tsx — understood tab system (TabId union, tabs array, titleMap, descriptionMap, TabContent switch)
+- Refactored TransactionsView.tsx: renamed `export default function TransactionsView()` → `export function TransactionsContent()`, removed outer wrapper (max-w-6xl), removed h1 header (dashboard provides it), kept all content (stats, filters, list/table, footer, legend)
+- Refactored EscrowView.tsx: renamed `export default function EscrowView()` → `export function EscrowContent()`, removed outer wrapper (max-w-6xl), removed h1 header, kept all content (stats, trust banner, filter tabs, escrow list, how it works, dialogs)
+- Updated UserDashboardView.tsx: added ArrowRightLeft + Shield icons, imported TransactionsContent + EscrowContent, added 'transactions' and 'escrow' to TabId union, added tab definitions, updated titleMap/descriptionMap, added cases to TabContent switch
+- Removed 'transactions' and 'escrow' from AppView union in types/index.ts
+- Removed Transactions and Escrow links from Navbar.tsx (imports + navLinks array + handleNavClick type)
+- Removed EscrowPage, TransactionsPage functions, imports, and route conditions from page.tsx
+- Ran ESLint — all checks passed
+- Verified dev server compiles cleanly
+
+Stage Summary:
+- Transactions and Escrow are now dashboard tabs alongside Overview, Profile, Analytics, API Keys, Billing, Settings
+- Dashboard sidebar now has 8 tabs total
+- No more standalone AppView routes for transactions/escrow
+- Files modified: types/index.ts, page.tsx, Navbar.tsx, UserDashboardView.tsx, TransactionsView.tsx, EscrowView.tsx

@@ -10,6 +10,8 @@ import {
   Menu,
   BarChart3,
   UserCircle,
+  ArrowRightLeft,
+  Shield,
 } from 'lucide-react';
 import {
   Sheet,
@@ -25,11 +27,13 @@ import { BillingContent } from '@/components/billing/BillingView';
 import { SettingsContent } from './SettingsContent';
 import { AnalyticsContent } from '@/components/analytics/AnalyticsView';
 import { ProfileContent } from '@/components/profile/ProfileContent';
+import { TransactionsContent } from '@/components/transactions/TransactionsView';
+import { EscrowContent } from '@/components/escrow/EscrowView';
 
 // -----------------------------------------------------------
 // Tab definitions
 // -----------------------------------------------------------
-type TabId = 'overview' | 'profile' | 'analytics' | 'api-keys' | 'billing' | 'settings';
+type TabId = 'overview' | 'profile' | 'analytics' | 'transactions' | 'escrow' | 'api-keys' | 'billing' | 'settings';
 
 interface TabDef {
   id: TabId;
@@ -62,6 +66,20 @@ const tabs: TabDef[] = [
     description: 'Monitor agent execution metrics, usage, and costs.',
   },
   {
+    id: 'transactions',
+    label: 'Transactions',
+    icon: <ArrowRightLeft className="h-4 w-4" />,
+    title: 'Transactions',
+    description: 'On-chain transaction history with blockchain verification.',
+  },
+  {
+    id: 'escrow',
+    label: 'Escrow',
+    icon: <Shield className="h-4 w-4" />,
+    title: 'Escrow',
+    description: 'Manage smart escrow contracts and locked agent funds.',
+  },
+  {
     id: 'api-keys',
     label: 'API Keys',
     icon: <KeyRound className="h-4 w-4" />,
@@ -88,6 +106,8 @@ const titleMap: Record<TabId, string> = {
   overview: 'Account Overview',
   profile: 'Profile',
   analytics: 'Analytics & Usage',
+  transactions: 'Transactions',
+  escrow: 'Escrow',
   'api-keys': 'API Keys',
   billing: 'Billing & Usage',
   settings: 'Settings',
@@ -97,6 +117,8 @@ const descriptionMap: Record<TabId, string> = {
   overview: 'View your account summary and activity.',
   profile: 'Your wallet, stats, and recent activity.',
   analytics: 'Monitor agent execution metrics, usage, and costs.',
+  transactions: 'On-chain transaction history with blockchain verification.',
+  escrow: 'Manage smart escrow contracts and locked agent funds.',
   'api-keys': 'Manage your API keys and access tokens.',
   billing: 'Track your spending, credits, and usage statistics.',
   settings: 'Manage your account preferences and notifications.',
@@ -204,6 +226,10 @@ function TabContent({ activeTab }: { activeTab: TabId }) {
       return <ProfileContent />;
     case 'analytics':
       return <AnalyticsContent />;
+    case 'transactions':
+      return <TransactionsContent />;
+    case 'escrow':
+      return <EscrowContent />;
     case 'api-keys':
       return <ApiKeysContent />;
     case 'billing':

@@ -585,7 +585,7 @@ function HowItWorksSection() {
 // Main Component
 // ============================================================
 
-export default function EscrowView() {
+export function EscrowContent() {
   // State
   const [escrows, setEscrows] = useState<Escrow[]>(MOCK_ESCROWS);
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
@@ -668,20 +668,7 @@ export default function EscrowView() {
   const cancelEscrow = escrows.find((e) => e.id === cancelDialogId);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="mb-8"
-      >
-        <h1 className="text-3xl font-bold gradient-text mb-2">Escrow Dashboard</h1>
-        <p className="text-agentfi-text-secondary text-sm">
-          Manage your smart escrow contracts and locked agent funds
-        </p>
-      </motion.div>
-
+    <div className="space-y-6">
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <StatCard

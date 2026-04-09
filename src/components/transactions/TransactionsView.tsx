@@ -882,7 +882,7 @@ function TransactionDesktopRow({ tx, onToggle }: { tx: Transaction; onToggle: ()
 // Main Component
 // ============================================================
 
-export default function TransactionsView() {
+export function TransactionsContent() {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -945,33 +945,18 @@ export default function TransactionsView() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="mb-8"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold gradient-text mb-2">Transactions</h1>
-            <p className="text-agentfi-text-secondary text-sm">
-              Complete on-chain transaction history with blockchain verification
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
-              <RefreshCw className="size-3" />
-              Refresh
-            </button>
-            <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
-              <Download className="size-3" />
-              Export
-            </button>
-          </div>
-        </div>
-      </motion.div>
+    <div className="space-y-6">
+      {/* Refresh / Export toolbar */}
+      <div className="flex items-center gap-2 justify-end">
+        <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
+          <RefreshCw className="size-3" />
+          Refresh
+        </button>
+        <button className="flex items-center gap-1.5 px-3 h-8 rounded-md text-xs font-medium text-agentfi-text-secondary hover:text-agentfi-text border border-agentfi-border hover:border-agentfi-purple/30 transition-colors">
+          <Download className="size-3" />
+          Export
+        </button>
+      </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
@@ -1302,12 +1287,7 @@ export default function TransactionsView() {
       </AnimatePresence>
 
       {/* Summary footer */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="mt-6 pt-4 border-t border-agentfi-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-agentfi-text-muted"
-      >
+      <div className="pt-4 border-t border-agentfi-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-agentfi-text-muted">
         <span>
           Showing {filteredTransactions.length} of {MOCK_TRANSACTIONS.length} transactions
         </span>
@@ -1326,15 +1306,10 @@ export default function TransactionsView() {
             </span>
           </span>
         </div>
-      </motion.div>
+      </div>
 
       {/* Legend */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-agentfi-text-muted"
-      >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-agentfi-text-muted">
         <span className="font-medium text-agentfi-text-secondary">Transaction Types:</span>
         {Object.entries(TX_TYPE_CONFIG).map(([key, config]) => {
           const Icon = config.icon;
@@ -1345,7 +1320,7 @@ export default function TransactionsView() {
             </div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 }
