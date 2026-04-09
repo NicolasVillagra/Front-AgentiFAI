@@ -18,6 +18,7 @@ import { UserDashboardView } from '@/components/user-dashboard/UserDashboardView
 import EscrowView from '@/components/escrow/EscrowView';
 import { ExecutionDetailView } from '@/components/execution-detail/ExecutionDetailView';
 import { PlaygroundView } from '@/components/playground/PlaygroundView';
+import TransactionsView from '@/components/transactions/TransactionsView';
 
 // -----------------------------------------------------------
 // Landing Page
@@ -81,6 +82,7 @@ export default function Home() {
             {currentView === 'escrow' && <EscrowPage />}
             {currentView === 'execution-detail' && <ExecutionDetailPage />}
             {currentView === 'playground' && <PlaygroundPage />}
+            {currentView === 'transactions' && <TransactionsPage />}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -166,4 +168,12 @@ function ExecutionDetailPage() {
 
 function PlaygroundPage() {
   return <PlaygroundView />;
+}
+
+function TransactionsPage() {
+  return (
+    <div className="min-h-screen pt-24">
+      <TransactionsView />
+    </div>
+  );
 }

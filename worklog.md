@@ -778,3 +778,31 @@ Stage Summary:
 - Execution Detail view accessible from Analytics table (click any row) or via store
 - DevOps debugging feel: timeline, terminal logs, expandable tool calls, JSON I/O
 - Two distinct mock scenarios: successful trade execution vs failed risk assessment
+---
+Task ID: 1
+Agent: Main Agent
+Task: Create Transactions view (AppView: 'transactions')
+
+Work Log:
+- Read current project files: types/index.ts, page.tsx, Navbar.tsx, agentStore.ts, EscrowView.tsx, AnalyticsView.tsx
+- Added 'transactions' to AppView union type in types/index.ts
+- Created src/components/transactions/TransactionsView.tsx with full implementation
+- Updated page.tsx with import, route condition, and TransactionsPage wrapper
+- Updated Navbar.tsx with ArrowRightLeft icon import, Transactions nav link, and handleNavClick type
+- Ran ESLint — all checks passed
+- Verified dev server compiles cleanly
+
+Stage Summary:
+- TransactionsView component built with:
+  - 15 mock blockchain transactions (purchase, escrow_deposit, escrow_release, escrow_cancel, create_agent, refund)
+  - 6 transaction types with colored icon badges (ShoppingBag, Shield, Bot, ArrowDownLeft)
+  - 3 status badges: Confirmed (green), Pending (amber/pulsing), Failed (red)
+  - Expandable card rows showing full tx details (hash, from/to addresses, block, confirmations, fee)
+  - Solscan explorer links and copy-to-clipboard buttons
+  - 5 stat cards: Total Transactions, Total Sent, Total Received, Net Flow, Failed
+  - Filter tabs (All/Confirmed/Pending/Failed) + type dropdown + search input
+  - Dual view modes: Cards (list) and Table
+  - On-chain transparency trust banner
+  - Summary footer with volume stats and type legend
+- Files modified: types/index.ts, page.tsx, Navbar.tsx
+- Files created: src/components/transactions/TransactionsView.tsx

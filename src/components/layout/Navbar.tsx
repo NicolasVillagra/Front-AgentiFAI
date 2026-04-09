@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Bot, Menu, Zap, BookOpen, LayoutDashboard, Shield, Terminal } from 'lucide-react';
+import { Bot, Menu, Zap, BookOpen, LayoutDashboard, Shield, Terminal, ArrowRightLeft } from 'lucide-react';
 import { useAgentStore } from '@/store/agentStore';
 import { WalletButton } from '@/components/shared/WalletButton';
 import {
@@ -32,11 +32,12 @@ export function Navbar() {
     { label: 'My Agents', view: 'my-agents' as const },
     { label: 'Escrow', view: 'escrow' as const, icon: Shield },
     { label: 'Playground', view: 'playground' as const, icon: Terminal },
+    { label: 'Transactions', view: 'transactions' as const, icon: ArrowRightLeft },
     { label: 'Docs', view: 'docs' as const, icon: BookOpen },
     { label: 'Dashboard', view: 'settings' as const, icon: LayoutDashboard },
   ];
 
-  const handleNavClick = (view: 'marketplace' | 'my-agents' | 'escrow' | 'playground' | 'docs' | 'settings') => {
+  const handleNavClick = (view: 'marketplace' | 'my-agents' | 'escrow' | 'playground' | 'transactions' | 'docs' | 'settings') => {
     setCurrentView(view);
     setMobileOpen(false);
   };
