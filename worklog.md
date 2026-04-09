@@ -635,3 +635,98 @@ Stage Summary:
 - Interactive question UI with suggestion pills and text inputs
 - Graceful fallback: errors or clear prompts skip straight to creation
 - Zero lint errors, clean compilation
+
+---
+Task ID: 6c
+Agent: Main Coordinator
+Task: Update ApiReferencePage to use CodeTabs for endpoint examples
+
+Work Log:
+- Read CodeTabs.tsx to understand the API (CodeTab interface with label, language, code, filename)
+- Read ApiReferencePage.tsx to understand current structure (8 endpoints, each with single cURL CodeBlock)
+- Updated ApiReferencePage.tsx:
+  - Changed import from `{ CodeBlock }` to `{ CodeTabs, CodeBlock }` from `../CodeTabs`
+  - Changed `Endpoint` interface: replaced `codeExample: string` with `codeTabs: { label: string; language: string; code: string; filename?: string }[]`
+  - For all 8 endpoints, replaced single cURL code example with 3 CodeTab entries:
+    - **cURL** tab: the existing curl command (unchanged)
+    - **Node.js** tab: equivalent using native `fetch` API with proper headers and JSON handling
+    - **Python** tab: equivalent using `requests` library with `json=` parameter
+  - In `EndpointCard`, replaced `<CodeBlock code={endpoint.codeExample} .../>` with `<CodeTabs tabs={endpoint.codeTabs} />`
+  - Kept `<CodeBlock>` for JSON response examples (unchanged)
+  - Kept all EndpointCard structure: method badges, expand/collapse behavior, parameter tables, description, Callout
+  - All examples kept concise (3-8 lines each)
+- Ran lint: zero errors
+
+Files modified:
+- src/components/docs/pages/ApiReferencePage.tsx
+
+Stage Summary:
+- All 8 API endpoint cards now show CodeTabs with cURL + Node.js + Python tabs for "Example Request"
+- Response sections remain as single CodeBlock (JSON is language-agnostic)
+- EndpointCard structure, expand/collapse, parameter tables, and Callout preserved unchanged
+- Zero lint errors, clean compilation verified
+
+---
+Task ID: 28
+Agent: Main Coordinator + 3 subagents
+Task: Complete docs redesign — Mintlify/Stripe/OpenAI-inspired developer documentation
+
+Work Log:
+- Read all existing docs components (6 shared + 7 pages) to understand current state
+- Created new `CodeTabs` component (src/components/docs/CodeTabs.tsx):
+  - Multi-language code examples with tab switching (cURL, Node.js, Python)
+  - macOS-style tab bar with traffic lights, animated gradient active indicator (Framer Motion layoutId spring animation)
+  - AnimatePresence for smooth crossfade between tab content
+  - Each tab renders existing CodeBlock component with no duplication
+  - Copy button preserved per-code-block
+  - className prop support for styling flexibility
+  - Re-exports CodeBlock for convenience
+- Redesigned `DocsView.tsx`:
+  - Cleaner header: logo, breadcrumbs, search trigger, GitHub icon
+  - Removed decorative gradient accents (minimalist Mintlify approach)
+  - Max content width (max-w-3xl) for better readability
+  - Active heading tracking in TOC via IntersectionObserver
+  - Cleaner page header (removed gradient accent bar)
+  - Prev/Next navigation simplified (no shimmer effects)
+  - Cleaner footer
+- Redesigned `DocsSidebar.tsx`:
+  - Collapsible section groups with animated chevron rotation
+  - Auto-expands groups containing active page
+  - Cleaner active state: white left accent bar + subtle bg-white/[0.06]
+  - Version indicator at bottom (green dot + "Version 1.0.0")
+  - Discord CTA simplified
+  - Removed logo area from sidebar (logo is in header now)
+- Updated `CodeBlock.tsx`:
+  - Added className prop support
+- Updated `QuickStartPage.tsx`:
+  - Step 2 "Initialize Client" → CodeTabs with Node.js + Python tabs
+  - Step 3 "Create Your Agent" → CodeTabs with Node.js + Python + cURL tabs
+  - Step 4 "Monitor & Chat" → CodeTabs with Node.js + Python tabs
+  - Removed separate "Using Python" and "Using cURL" sections (integrated into tabs)
+  - Success callout moved to Step 4
+- Updated `AuthenticationPage.tsx`:
+  - "API Key Auth" section → CodeTabs with cURL + Node.js + Python tabs
+  - Kept Wallet Auth and SDK Config as single CodeBlocks
+- Updated `ApiReferencePage.tsx`:
+  - All 8 endpoints now have 3-language CodeTabs (cURL + Node.js + Python) for Example Request
+  - Changed Endpoint interface from codeExample string to codeTabs array
+  - Response sections remain as single CodeBlock
+
+Files created:
+- src/components/docs/CodeTabs.tsx
+
+Files modified:
+- src/components/docs/DocsView.tsx
+- src/components/docs/DocsSidebar.tsx
+- src/components/docs/CodeBlock.tsx
+- src/components/docs/pages/QuickStartPage.tsx
+- src/components/docs/pages/AuthenticationPage.tsx
+- src/components/docs/pages/ApiReferencePage.tsx
+
+Stage Summary:
+- Complete docs redesign following Mintlify/Stripe/OpenAI patterns
+- New CodeTabs component for multi-language code examples (the most impactful feature)
+- Collapsible sidebar sections with animated transitions
+- Active heading tracking in table of contents
+- 3 major pages updated to use CodeTabs (Quick Start, Authentication, API Reference)
+- Zero lint errors, clean compilation verified

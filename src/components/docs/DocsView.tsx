@@ -2,9 +2,19 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, ArrowUp, Bot, ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
+import {
+  Menu,
+  ArrowUp,
+  Bot,
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  Sun,
+  Moon,
+  Search,
+  Github,
+} from 'lucide-react';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
 import {
   DocsSidebar,
   type DocPageId,
@@ -22,7 +32,7 @@ import { useAgentStore } from '@/store/agentStore';
 import { cn } from '@/lib/utils';
 
 // -----------------------------------------------------------
-// Page map
+// Page metadata
 // -----------------------------------------------------------
 const pageLabels: Record<DocPageId, string> = {
   overview: 'Overview',
@@ -31,17 +41,17 @@ const pageLabels: Record<DocPageId, string> = {
   authentication: 'Authentication',
   'tools-reference': 'Tools Reference',
   configuration: 'Configuration',
-  sdks: 'SDKs',
+  sdks: 'SDKs & Libraries',
 };
 
 const pageDescriptions: Record<DocPageId, string> = {
-  overview: 'Learn about the AgentFi platform and architecture.',
-  quickstart: 'Build your first agent in under 5 minutes.',
-  'api-reference': 'Complete REST API reference for all endpoints.',
-  authentication: 'API keys, wallet auth, and security best practices.',
-  'tools-reference': 'Built-in tools and custom tool integration.',
-  configuration: 'Agent options, risk levels, and scheduling.',
-  sdks: 'JavaScript, TypeScript, and Python SDK guides.',
+  overview: 'Learn about the AgentFi platform, architecture, and core concepts.',
+  quickstart: 'Build your first autonomous AI agent on Solana in under 5 minutes.',
+  'api-reference': 'Complete REST API reference for creating and managing agents.',
+  authentication: 'API keys, Solana wallet authentication, and security best practices.',
+  'tools-reference': 'Built-in tools and custom tool integration guide.',
+  configuration: 'Agent options, risk levels, scheduling, and environment variables.',
+  sdks: 'JavaScript, TypeScript, React hooks, and Python SDK guides.',
 };
 
 const pageOrder: DocPageId[] = [
@@ -68,7 +78,6 @@ function useReadingProgress() {
         setProgress(Math.min((scrollTop / docHeight) * 100, 100));
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -79,37 +88,105 @@ function useReadingProgress() {
 // -----------------------------------------------------------
 // Right sidebar — On This Page TOC
 // -----------------------------------------------------------
+interface TocHeading {
+  id: string;
+  text: string;
+  level: number;
+}
+
 function TableOfContents({ activePage }: { activePage: DocPageId }) {
-  // Headings extracted from page content (defined per page)
-  const sections: Record<DocPageId, string[]> = {
-    overview: ['Architecture', 'Key Concepts', 'Platform Features'],
-    quickstart: ['Prerequisites', 'Install the SDK', 'Initialize the Client', 'Create Your Agent', 'Monitor & Chat', 'Using Python', 'Using cURL'],
-    'api-reference': ['Endpoints'],
-    authentication: ['API Key Auth', 'Wallet Auth', 'Security'],
-    'tools-reference': ['Built-in Tools', 'Custom Tools'],
-    configuration: ['Agent Options', 'Risk Levels', 'Scheduling', 'Env Variables'],
-    sdks: ['JavaScript SDK', 'React Hooks', 'Python SDK'],
+  const headings: Record<DocPageId, TocHeading[]> = {
+    overview: [
+      { id: 'architecture', text: 'Architecture', level: 2 },
+      { id: 'key-concepts', text: 'Key Concepts', level: 2 },
+      { id: 'platform-features', text: 'Platform Features', level: 2 },
+    ],
+    quickstart: [
+      { id: 'prerequisites', text: 'Prerequisites', level: 2 },
+      { id: 'install-the-sdk', text: 'Install the SDK', level: 2 },
+      { id: 'initialize-the-client', text: 'Initialize the Client', level: 2 },
+      { id: 'create-your-agent', text: 'Create Your Agent', level: 2 },
+      { id: 'monitor-and-chat', text: 'Monitor & Chat', level: 2 },
+      { id: 'using-python', text: 'Using Python', level: 2 },
+      { id: 'using-curl', text: 'Using cURL', level: 2 },
+    ],
+    'api-reference': [
+      { id: 'endpoints', text: 'Endpoints', level: 2 },
+    ],
+    authentication: [
+      { id: 'api-key-auth', text: 'API Key Auth', level: 2 },
+      { id: 'wallet-auth', text: 'Wallet Auth', level: 2 },
+      { id: 'sdk-configuration', text: 'SDK Configuration', level: 2 },
+      { id: 'security', text: 'Security', level: 2 },
+    ],
+    'tools-reference': [
+      { id: 'built-in-tools', text: 'Built-in Tools', level: 2 },
+      { id: 'custom-tools', text: 'Custom Tools', level: 2 },
+    ],
+    configuration: [
+      { id: 'agent-options', text: 'Agent Options', level: 2 },
+      { id: 'risk-levels', text: 'Risk Levels', level: 2 },
+      { id: 'scheduling', text: 'Scheduling', level: 2 },
+      { id: 'env-variables', text: 'Env Variables', level: 2 },
+    ],
+    sdks: [
+      { id: 'javascript-sdk', text: 'JavaScript SDK', level: 2 },
+      { id: 'react-hooks', text: 'React Hooks', level: 2 },
+      { id: 'python-sdk', text: 'Python SDK', level: 2 },
+      { id: 'sdk-features', text: 'Features', level: 2 },
+    ],
   };
 
-  const headings = sections[activePage] || [];
+  const items = headings[activePage] || [];
+  const [activeHeading, setActiveHeading] = useState<string>('');
 
-  if (headings.length === 0) return null;
+  // Track active heading based on scroll position
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveHeading(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+
+    const timeout = setTimeout(() => {
+      items.forEach((item) => {
+        const el = document.getElementById(item.id);
+        if (el) observer.observe(el);
+      });
+    }, 300);
+
+    return () => {
+      clearTimeout(timeout);
+      observer.disconnect();
+    };
+  }, [activePage, items]);
+
+  if (items.length === 0) return null;
 
   return (
     <nav className="hidden xl:block w-52 shrink-0">
       <div className="sticky top-20">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-agentfi-text-muted mb-4">
+        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-agentfi-text-muted mb-3 px-2">
           On this page
         </p>
-        <ul className="space-y-1">
-          {headings.map((heading) => (
-            <li key={heading}>
+        <ul className="space-y-0.5">
+          {items.map((heading) => (
+            <li key={heading.id}>
               <a
-                href={`#${heading.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and')}`}
-                className="group flex items-center gap-2 text-xs text-agentfi-text-muted hover:text-agentfi-text transition-all duration-200 leading-relaxed block py-1"
+                href={`#${heading.id}`}
+                className={cn(
+                  'block text-[13px] py-1 px-2 rounded-md transition-all duration-150 leading-snug',
+                  activeHeading === heading.id
+                    ? 'text-agentfi-text font-medium bg-white/[0.05]'
+                    : 'text-agentfi-text-muted hover:text-agentfi-text-secondary hover:bg-white/[0.03]'
+                )}
               >
-                <span className="size-1 rounded-full bg-agentfi-text-muted/30 group-hover:bg-amber-400/60 transition-colors duration-200" />
-                {heading}
+                {heading.text}
               </a>
             </li>
           ))}
@@ -128,24 +205,20 @@ function PrevNextNav({ activePage, onSelectPage }: { activePage: DocPageId; onSe
   const next = currentIndex < pageOrder.length - 1 ? pageOrder[currentIndex + 1] : null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-10 mt-16">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-10 mt-16 border-t border-agentfi-border">
       {prev ? (
         <button
           onClick={() => onSelectPage(prev)}
-          className="group relative flex items-start gap-4 p-5 rounded-xl border border-agentfi-border hover:border-zinc-500/80 transition-all duration-300 text-left bg-agentfi-card/30 hover:bg-agentfi-card/60 overflow-hidden"
+          className="group flex items-center gap-3 p-4 rounded-xl text-left hover:bg-white/[0.03] transition-all duration-200"
         >
-          {/* Subtle gradient shimmer on hover */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-amber-500/[0.03] via-transparent to-transparent" />
-          <div className="relative z-10 flex items-start gap-4 w-full">
-            <div className="flex items-center justify-center size-8 rounded-lg border border-agentfi-border group-hover:border-zinc-500 group-hover:bg-zinc-800 transition-all duration-300 shrink-0 mt-0.5">
-              <ArrowLeft className="size-3.5 text-agentfi-text-muted group-hover:text-agentfi-text transition-colors duration-300" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium text-agentfi-text-muted group-hover:text-agentfi-text-secondary transition-colors duration-300 mb-1 uppercase tracking-wider">Previous</p>
-              <p className="text-sm font-medium text-agentfi-text-secondary group-hover:text-white transition-colors duration-300 truncate">
-                {pageLabels[prev]}
-              </p>
-            </div>
+          <div className="flex items-center justify-center size-8 rounded-lg border border-agentfi-border group-hover:border-zinc-600 group-hover:bg-zinc-800/50 transition-all duration-200 shrink-0">
+            <ArrowLeft className="size-3.5 text-agentfi-text-muted group-hover:text-agentfi-text transition-colors duration-200" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium text-agentfi-text-muted uppercase tracking-wider mb-0.5">Previous</p>
+            <p className="text-sm font-medium text-agentfi-text-secondary group-hover:text-white transition-colors duration-200 truncate">
+              {pageLabels[prev]}
+            </p>
           </div>
         </button>
       ) : (
@@ -154,20 +227,16 @@ function PrevNextNav({ activePage, onSelectPage }: { activePage: DocPageId; onSe
       {next && (
         <button
           onClick={() => onSelectPage(next)}
-          className="group relative flex items-start gap-4 p-5 rounded-xl border border-agentfi-border hover:border-zinc-500/80 transition-all duration-300 text-left sm:text-right sm:flex-row-reverse bg-agentfi-card/30 hover:bg-agentfi-card/60 overflow-hidden"
+          className="group flex items-center gap-3 p-4 rounded-xl text-left sm:text-right sm:flex-row-reverse hover:bg-white/[0.03] transition-all duration-200"
         >
-          {/* Subtle gradient shimmer on hover */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-l from-emerald-500/[0.03] via-transparent to-transparent" />
-          <div className="relative z-10 flex items-start gap-4 w-full sm:flex-row-reverse">
-            <div className="flex items-center justify-center size-8 rounded-lg border border-agentfi-border group-hover:border-zinc-500 group-hover:bg-zinc-800 transition-all duration-300 shrink-0 mt-0.5">
-              <ArrowRight className="size-3.5 text-agentfi-text-muted group-hover:text-agentfi-text transition-colors duration-300" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium text-agentfi-text-muted group-hover:text-agentfi-text-secondary transition-colors duration-300 mb-1 uppercase tracking-wider">Next</p>
-              <p className="text-sm font-medium text-agentfi-text-secondary group-hover:text-white transition-colors duration-300 truncate">
-                {pageLabels[next]}
-              </p>
-            </div>
+          <div className="flex items-center justify-center size-8 rounded-lg border border-agentfi-border group-hover:border-zinc-600 group-hover:bg-zinc-800/50 transition-all duration-200 shrink-0">
+            <ArrowRight className="size-3.5 text-agentfi-text-muted group-hover:text-agentfi-text transition-colors duration-200" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium text-agentfi-text-muted uppercase tracking-wider mb-0.5">Next</p>
+            <p className="text-sm font-medium text-agentfi-text-secondary group-hover:text-white transition-colors duration-200 truncate">
+              {pageLabels[next]}
+            </p>
           </div>
         </button>
       )}
@@ -202,12 +271,12 @@ function PageContent({ pageId }: { pageId: DocPageId }) {
 // -----------------------------------------------------------
 const contentVariants = {
   initial: { opacity: 0, y: 6 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.25, ease: 'easeOut' } },
-  exit: { opacity: 0, y: -6, transition: { duration: 0.15 } },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.2, ease: 'easeOut' } },
+  exit: { opacity: 0, y: -4, transition: { duration: 0.12 } },
 };
 
 // -----------------------------------------------------------
-// DocsView — Main layout
+// DocsView — Main layout (Stripe / Mintlify inspired)
 // -----------------------------------------------------------
 export function DocsView() {
   const [activePage, setActivePage] = useState<DocPageId>('overview');
@@ -222,9 +291,9 @@ export function DocsView() {
     window.scrollTo({ top: 0 });
   }, []);
 
-  const scrollToTop = () => {
+  const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   const breadcrumbItems = useMemo(() => [
     { label: 'Docs', onClick: () => handleSelectPage('overview') },
@@ -244,37 +313,44 @@ export function DocsView() {
 
       {/* ── Fixed top bar ── */}
       <header className="sticky top-0 z-40 border-b border-agentfi-border bg-agentfi-bg/80 backdrop-blur-xl">
-        {/* Gradient accent line */}
-        <div className="h-[2px] bg-gradient-to-r from-amber-400/60 via-emerald-400/40 to-transparent" />
         <div className="flex items-center justify-between h-14 px-4 lg:px-6">
           <div className="flex items-center gap-3">
             {/* Mobile hamburger */}
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden flex items-center justify-center h-9 w-9 rounded-lg hover:bg-agentfi-card transition-colors"
+              className="lg:hidden flex items-center justify-center h-8 w-8 rounded-lg hover:bg-white/[0.04] transition-colors"
             >
               <Menu className="h-4 w-4 text-agentfi-text-secondary" />
             </button>
 
             {/* Logo + breadcrumbs */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => { setCurrentView('landing'); }}
                 className="hidden sm:flex items-center gap-2 hover:opacity-80 transition-opacity"
               >
-                <div className="flex items-center justify-center size-7 rounded-lg bg-white">
-                  <Bot className="size-4 text-zinc-900" />
+                <div className="flex items-center justify-center size-6.5 rounded-lg bg-white">
+                  <Bot className="size-3.5 text-zinc-900" />
                 </div>
                 <span className="text-sm font-semibold text-agentfi-text">AgentFi</span>
               </button>
-              <ChevronRight className="hidden sm:block size-3 text-agentfi-text-muted" />
+              <ChevronRight className="hidden sm:block size-3 text-agentfi-text-muted/40" />
               <DocsBreadcrumbs items={breadcrumbItems} />
             </div>
           </div>
 
-          {/* Right side */}
-          <div className="flex items-center gap-2">
+          {/* Right side actions */}
+          <div className="flex items-center gap-1">
+            {/* Search */}
             <DocsSearch onSelectPage={handleSelectPage} />
+
+            {/* GitHub */}
+            <button
+              className="hidden sm:flex items-center justify-center h-8 w-8 rounded-lg text-agentfi-text-muted hover:text-agentfi-text-secondary hover:bg-white/[0.04] transition-colors"
+              aria-label="GitHub"
+            >
+              <Github className="size-4" />
+            </button>
           </div>
         </div>
       </header>
@@ -291,7 +367,7 @@ export function DocsView() {
 
         {/* Mobile sidebar (Sheet) */}
         <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-          <SheetContent side="left" className="w-64 p-0 bg-agentfi-bg-secondary border-agentfi-border">
+          <SheetContent side="left" className="w-64 p-0 bg-agentfi-bg border-agentfi-border">
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <DocsSidebar
               activePage={activePage}
@@ -302,25 +378,21 @@ export function DocsView() {
 
         {/* Content + TOC */}
         <main ref={mainRef} className="flex-1 min-w-0">
-          <div className="flex max-w-6xl mx-auto">
+          <div className="flex max-w-5xl mx-auto">
             {/* Article */}
-            <article className="flex-1 min-w-0 px-5 sm:px-8 py-8 lg:py-10">
+            <article className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 py-8 lg:py-10 max-w-3xl">
               {/* Page header */}
               <motion.div
                 key={`header-${activePage}`}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
                 className="mb-10"
               >
-                {/* Decorative accent */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-[3px] w-8 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400" />
-                </div>
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold tracking-tight text-agentfi-text leading-[1.15]">
+                <h1 className="text-2xl sm:text-3xl lg:text-[2rem] font-bold tracking-tight text-agentfi-text leading-[1.2]">
                   {pageLabels[activePage]}
                 </h1>
-                <p className="text-base text-agentfi-text-secondary leading-relaxed mt-4 max-w-2xl">
+                <p className="text-[15px] text-agentfi-text-secondary leading-relaxed mt-3">
                   {pageDescriptions[activePage]}
                 </p>
               </motion.div>
@@ -348,19 +420,17 @@ export function DocsView() {
 
           {/* Footer */}
           <footer className="border-t border-agentfi-border mt-20">
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => setCurrentView('landing')}
-                className="group flex items-center gap-2.5 text-sm text-agentfi-text-muted hover:text-agentfi-text transition-all duration-200"
+                className="group flex items-center gap-2 text-sm text-agentfi-text-muted hover:text-agentfi-text transition-all duration-200"
               >
-                <div className="flex items-center justify-center size-7 rounded-lg border border-agentfi-border group-hover:border-zinc-500 transition-colors duration-200">
-                  <ArrowLeft className="size-3.5" />
-                </div>
+                <ArrowLeft className="size-3.5" />
                 <span>Back to AgentFi</span>
               </button>
 
               <div className="flex items-center gap-5 text-xs text-agentfi-text-muted">
-                <span className="text-agentfi-text-muted/60">&copy; 2025 AgentFi</span>
+                <span className="text-agentfi-text-muted/50">&copy; 2025 AgentFi</span>
                 <span className="text-agentfi-border">·</span>
                 <button
                   onClick={scrollToTop}

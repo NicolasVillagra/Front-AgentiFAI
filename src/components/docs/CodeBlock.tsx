@@ -15,6 +15,7 @@ interface CodeBlockProps {
   language?: string;
   filename?: string;
   showLineNumbers?: boolean;
+  className?: string;
 }
 
 export function CodeBlock({
@@ -22,6 +23,7 @@ export function CodeBlock({
   language = 'typescript',
   filename,
   showLineNumbers = true,
+  className,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
@@ -32,7 +34,10 @@ export function CodeBlock({
   }, [code]);
 
   return (
-    <div className="my-6 rounded-xl border border-zinc-800 overflow-hidden bg-[#0a0a0c] shadow-lg shadow-black/20">
+    <div className={cn(
+      'rounded-xl border border-zinc-800 overflow-hidden bg-[#0a0a0c] shadow-lg shadow-black/20',
+      className
+    )}>
       {/* Title bar */}
       <div className="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-gradient-to-r from-zinc-900/80 to-zinc-900/40">
         <div className="flex items-center gap-3">

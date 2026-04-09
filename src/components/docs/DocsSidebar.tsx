@@ -1,5 +1,7 @@
 'use client';
 
+import { useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
   Zap,
@@ -8,8 +10,8 @@ import {
   Wrench,
   Settings,
   Code2,
+  ChevronRight,
   MessageCircle,
-  Bot,
   ExternalLink,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -30,113 +32,127 @@ interface NavItem {
   id: DocPageId;
   label: string;
   icon: React.ReactNode;
+  badge?: string;
 }
 
 interface NavGroup {
   title: string;
   items: NavItem[];
+  defaultOpen?: boolean;
 }
 
 interface DocsSidebarProps {
   activePage: DocPageId;
   onSelectPage: (pageId: DocPageId) => void;
+  className?: string;
 }
 
 // -----------------------------------------------------------
-// Navigation groups
+// Navigation groups — collapsible
 // -----------------------------------------------------------
 const navGroups: NavGroup[] = [
   {
     title: 'Getting Started',
+    defaultOpen: true,
     items: [
       {
         id: 'overview',
         label: 'Overview',
-        icon: <BookOpen className="size-[15px]" />,
+        icon: <BookOpen className="size-[14px]" />,
       },
       {
         id: 'quickstart',
         label: 'Quick Start',
-        icon: <Zap className="size-[15px]" />,
+        icon: <Zap className="size-[14px]" />,
+        badge: '5 min',
       },
     ],
   },
   {
     title: 'API',
+    defaultOpen: true,
     items: [
       {
         id: 'api-reference',
         label: 'API Reference',
-        icon: <FileText className="size-[15px]" />,
+        icon: <FileText className="size-[14px]" />,
       },
       {
         id: 'authentication',
         label: 'Authentication',
-        icon: <Shield className="size-[15px]" />,
+        icon: <Shield className="size-[14px]" />,
       },
       {
         id: 'tools-reference',
         label: 'Tools',
-        icon: <Wrench className="size-[15px]" />,
+        icon: <Wrench className="size-[14px]" />,
       },
       {
         id: 'configuration',
         label: 'Configuration',
-        icon: <Settings className="size-[15px]" />,
+        icon: <Settings className="size-[14px]" />,
       },
     ],
   },
   {
-    title: 'SDKs',
+    title: 'SDKs & Libraries',
+    defaultOpen: true,
     items: [
       {
         id: 'sdks',
         label: 'JavaScript & Python',
-        icon: <Code2 className="size-[15px]" />,
+        icon: <Code2 className="size-[14px]" />,
       },
     ],
   },
 ];
 
 // -----------------------------------------------------------
-// Sidebar Component
+// CollapsibleGroup
 // -----------------------------------------------------------
-export function DocsSidebar({ activePage, onSelectPage }: DocsSidebarProps) {
-  return (
-    <aside className="flex flex-col h-screen bg-agentfi-bg-secondary/50 border-r border-agentfi-border sticky top-16">
-      {/* Logo area */}
-      <div className="px-4 py-5 border-b border-agentfi-border">
-        <button
-          onClick={() => onSelectPage('overview')}
-          className="flex items-center gap-2.5 group"
-        >
-          <div className="flex items-center justify-center size-7 rounded-lg bg-white group-hover:scale-105 transition-transform duration-200">
-            <Bot className="size-4 text-zinc-900" />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-agentfi-text">
-              AgentFi Docs
-            </span>
-            {/* Premium version badge */}
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold tracking-wide bg-gradient-to-r from-amber-500/10 to-emerald-500/10 border border-amber-500/20 text-amber-400/90">
-              v1.0
-            </span>
-          </div>
-        </button>
-      </div>
+function CollapsibleGroup({
+  group,
+  activePage,
+  onSelectPage,
+  defaultOpen,
+}: {
+  group: NavGroup;
+  activePage: DocPageId;
+  onSelectPage: (id: DocPageId) => void;
+  defaultOpen?: boolean;
+}) {
+  const hasActive = group.items.some((item) => item.id === activePage);
+  const [open, setOpen] = useState(defaultOpen ?? hasActive);
 
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto custom-scrollbar py-4 px-3">
-        {navGroups.map((group, gi) => (
-          <div key={group.title}>
-            {/* Section dividers between groups */}
-            {gi > 0 && (
-              <div className="my-4 mx-2 border-t border-agentfi-border/60" />
-            )}
-            <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-agentfi-text-muted">
-              {group.title}
-            </p>
-            <div className="space-y-0.5">
+  const toggle = useCallback(() => setOpen((p) => !p), []);
+
+  return (
+    <div className="mb-1">
+      {/* Group header — clickable to collapse/expand */}
+      <button
+        onClick={toggle}
+        className="flex items-center justify-between w-full px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-agentfi-text-muted hover:text-agentfi-text-secondary transition-colors duration-200"
+      >
+        <span>{group.title}</span>
+        <motion.div
+          animate={{ rotate: open ? 90 : 0 }}
+          transition={{ duration: 0.15 }}
+        >
+          <ChevronRight className="size-3" />
+        </motion.div>
+      </button>
+
+      {/* Items */}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: 'easeInOut' }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-px pb-2">
               {group.items.map((item) => {
                 const isActive = activePage === item.id;
 
@@ -145,63 +161,92 @@ export function DocsSidebar({ activePage, onSelectPage }: DocsSidebarProps) {
                     key={item.id}
                     onClick={() => onSelectPage(item.id)}
                     className={cn(
-                      'relative flex items-center gap-2.5 w-full pl-[18px] pr-3 py-[7px] text-[13px] font-medium transition-all duration-200 rounded-r-lg',
+                      'relative flex items-center gap-2.5 w-full pl-7 pr-3 py-[7px] text-[13px] rounded-r-lg transition-all duration-150 group',
                       isActive
-                        ? 'text-agentfi-text'
-                        : 'text-agentfi-text-secondary hover:text-agentfi-text hover:bg-white/[0.02]'
+                        ? 'text-white font-medium'
+                        : 'text-agentfi-text-secondary hover:text-agentfi-text hover:bg-white/[0.03]'
                     )}
                   >
-                    {/* Active left accent bar */}
+                    {/* Active left accent */}
                     <div
                       className={cn(
-                        'absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full transition-all duration-300',
+                        'absolute left-0 top-1/2 -translate-y-1/2 w-[2px] rounded-full transition-all duration-300',
                         isActive
-                          ? 'h-5 bg-gradient-to-b from-amber-400 to-emerald-400'
+                          ? 'h-4 bg-white'
                           : 'h-0 bg-transparent'
                       )}
                     />
 
                     <span className={cn(
-                      'transition-colors duration-200',
-                      isActive ? 'text-agentfi-text' : 'text-agentfi-text-muted'
+                      'transition-colors duration-150',
+                      isActive ? 'text-white' : 'text-agentfi-text-muted group-hover:text-agentfi-text-secondary'
                     )}>
                       {item.icon}
                     </span>
-                    <span className={cn(
-                      'transition-colors duration-200',
-                      isActive && 'text-white'
-                    )}>
-                      {item.label}
-                    </span>
+
+                    <span className="flex-1 text-left truncate">{item.label}</span>
+
+                    {/* Badge */}
+                    {item.badge && (
+                      <span className="shrink-0 text-[10px] font-medium px-1.5 py-px rounded bg-white/[0.06] text-agentfi-text-muted">
+                        {item.badge}
+                      </span>
+                    )}
 
                     {/* Active background */}
                     {isActive && (
-                      <div className="absolute inset-0 rounded-r-lg bg-white/[0.04]" />
+                      <div className="absolute inset-y-0.5 left-0 right-0 rounded-r-lg bg-white/[0.06]" />
                     )}
                   </button>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// -----------------------------------------------------------
+// DocsSidebar Component
+// -----------------------------------------------------------
+export function DocsSidebar({ activePage, onSelectPage, className }: DocsSidebarProps) {
+  return (
+    <aside className={cn(
+      'flex flex-col h-[calc(100vh-3.5rem)] bg-agentfi-bg-secondary/30 border-r border-agentfi-border sticky top-14',
+      className
+    )}>
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto custom-scrollbar py-4 px-2">
+        {navGroups.map((group) => (
+          <CollapsibleGroup
+            key={group.title}
+            group={group}
+            activePage={activePage}
+            onSelectPage={onSelectPage}
+            defaultOpen={group.defaultOpen}
+          />
         ))}
       </nav>
 
       {/* Footer */}
-      <div className="px-3 pb-4">
+      <div className="px-2 pb-3 space-y-2">
+        {/* Version badge */}
+        <div className="px-3 py-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-agentfi-text-muted">
+            <span className="size-1.5 rounded-full bg-emerald-400/70" />
+            Version 1.0.0
+          </span>
+        </div>
+
         {/* Discord CTA */}
-        <button className="group flex items-center gap-3 w-full px-3 py-3 rounded-xl border border-agentfi-border hover:border-zinc-600 transition-all duration-300 bg-agentfi-card/30 hover:bg-agentfi-card/60">
-          <div className="flex items-center justify-center size-8 rounded-lg bg-zinc-800/80 group-hover:bg-zinc-700/80 transition-colors duration-300">
-            <MessageCircle className="size-3.5 text-agentfi-text-muted group-hover:text-white transition-colors duration-300" />
-          </div>
-          <div className="text-left flex-1 min-w-0">
-            <p className="text-xs font-medium text-agentfi-text-secondary group-hover:text-white transition-colors duration-300">
-              Join Discord
-            </p>
-            <p className="text-[10px] text-agentfi-text-muted leading-tight mt-0.5">
-              Get help from the team
-            </p>
-          </div>
-          <ExternalLink className="size-3 text-agentfi-text-muted/50 group-hover:text-agentfi-text-muted transition-colors duration-300" />
+        <button className="group flex items-center gap-3 w-full px-3 py-2.5 rounded-lg hover:bg-white/[0.03] transition-all duration-200">
+          <MessageCircle className="size-3.5 text-agentfi-text-muted group-hover:text-agentfi-text-secondary transition-colors duration-200" />
+          <span className="text-[12px] text-agentfi-text-muted group-hover:text-agentfi-text-secondary transition-colors duration-200 flex-1 text-left">
+            Join Discord
+          </span>
+          <ExternalLink className="size-3 text-agentfi-text-muted/40 group-hover:text-agentfi-text-muted transition-colors duration-200" />
         </button>
       </div>
     </aside>

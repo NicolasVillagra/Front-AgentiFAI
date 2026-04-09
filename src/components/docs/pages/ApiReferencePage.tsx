@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Callout } from '../Callout';
-import { CodeBlock } from '../CodeBlock';
+import { CodeTabs, CodeBlock } from '../CodeTabs';
 import { cn } from '@/lib/utils';
 
 // -----------------------------------------------------------
@@ -25,7 +25,7 @@ interface Endpoint {
   title: string;
   description: string;
   params: Param[];
-  codeExample: string;
+  codeTabs: { label: string; language: string; code: string; filename?: string }[];
   responseExample: string;
 }
 
@@ -45,7 +45,12 @@ const endpoints: Endpoint[] = [
       { name: 'schedule', type: 'string', required: false, description: 'Cron expression for execution schedule. Defaults to hourly.' },
       { name: 'userWallet', type: 'string', required: true, description: 'Solana wallet address of the agent owner' },
     ],
-    codeExample: `curl -X POST https://api.agentfi.dev/v1/agents \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X POST https://api.agentfi.dev/v1/agents \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -54,6 +59,44 @@ const endpoints: Endpoint[] = [
     "schedule": "*/30 * * * *",
     "userWallet": "7xK...abc"
   }'`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'create-agent.js',
+        code: `const res = await fetch('https://api.agentfi.dev/v1/agents', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    prompt: 'Monitor SOL price and alert me on significant changes.',
+    riskLevel: 'low',
+    schedule: '*/30 * * * *',
+    userWallet: '7xK...abc',
+  }),
+});
+const agent = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'create_agent.py',
+        code: `import requests
+
+res = requests.post('https://api.agentfi.dev/v1/agents',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={
+        'prompt': 'Monitor SOL price and alert me on significant changes.',
+        'riskLevel': 'low',
+        'schedule': '*/30 * * * *',
+        'userWallet': '7xK...abc',
+    },
+)
+agent = res.json()`,
+      },
+    ],
     responseExample: `{
   "agentId": "agent_7f3a2b1c4d",
   "agent": {
@@ -80,8 +123,37 @@ const endpoints: Endpoint[] = [
       { name: 'limit', type: 'number', required: false, description: 'Maximum number of agents to return (1-100). Default: 20.' },
       { name: 'offset', type: 'number', required: false, description: 'Number of agents to skip. Default: 0.' },
     ],
-    codeExample: `curl -X GET "https://api.agentfi.dev/v1/agents?status=running&limit=10" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X GET "https://api.agentfi.dev/v1/agents?status=running&limit=10" \\
   -H "Authorization: Bearer YOUR_API_KEY"`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'list-agents.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents?status=running&limit=10',
+  { headers: { 'Authorization': 'Bearer YOUR_API_KEY' } },
+);
+const { agents } = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'list_agents.py',
+        code: `import requests
+
+res = requests.get('https://api.agentfi.dev/v1/agents',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params={'status': 'running', 'limit': 10},
+)
+agents = res.json()['agents']`,
+      },
+    ],
     responseExample: `{
   "agents": [
     {
@@ -108,8 +180,36 @@ const endpoints: Endpoint[] = [
     params: [
       { name: 'agentId', type: 'string', required: true, description: 'The unique identifier of the agent' },
     ],
-    codeExample: `curl -X GET "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X GET "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d" \\
   -H "Authorization: Bearer YOUR_API_KEY"`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'get-agent.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d',
+  { headers: { 'Authorization': 'Bearer YOUR_API_KEY' } },
+);
+const agent = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'get_agent.py',
+        code: `import requests
+
+res = requests.get('https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+)
+agent = res.json()`,
+      },
+    ],
     responseExample: `{
   "id": "agent_7f3a2b1c4d",
   "name": "SOL Price Monitor",
@@ -138,10 +238,47 @@ const endpoints: Endpoint[] = [
       { name: 'agentId', type: 'string', required: true, description: 'The unique identifier of the agent' },
       { name: 'params', type: 'object', required: false, description: 'Optional parameters to pass to this specific execution' },
     ],
-    codeExample: `curl -X POST "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/execute" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X POST "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/execute" \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"params": {"token": "SOL", "alertThreshold": 5}}'`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'execute-agent.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/execute',
+  {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ params: { token: 'SOL', alertThreshold: 5 } }),
+  },
+);
+const execution = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'execute_agent.py',
+        code: `import requests
+
+res = requests.post(
+    'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/execute',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={'params': {'token': 'SOL', 'alertThreshold': 5}},
+)
+execution = res.json()`,
+      },
+    ],
     responseExample: `{
   "executionId": "exec_9c8b7a6d",
   "status": "running",
@@ -160,10 +297,47 @@ const endpoints: Endpoint[] = [
       { name: 'agentId', type: 'string', required: true, description: 'The unique identifier of the agent' },
       { name: 'message', type: 'string', required: true, description: 'The message to send to the agent' },
     ],
-    codeExample: `curl -X POST "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/chat" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X POST "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/chat" \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"message": "What was the SOL price 6 hours ago?"}'`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'chat.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/chat',
+  {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ message: 'What was the SOL price 6 hours ago?' }),
+  },
+);
+const reply = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'chat.py',
+        code: `import requests
+
+res = requests.post(
+    'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/chat',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={'message': 'What was the SOL price 6 hours ago?'},
+)
+reply = res.json()`,
+      },
+    ],
     responseExample: `{
   "messageId": "msg_a1b2c3d4",
   "role": "agent",
@@ -184,8 +358,37 @@ const endpoints: Endpoint[] = [
       { name: 'status', type: 'string', required: false, description: 'Filter by execution status: "success", "failed", or "running"' },
       { name: 'limit', type: 'number', required: false, description: 'Max number of logs to return. Default: 20.' },
     ],
-    codeExample: `curl -X GET "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/logs?limit=5" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X GET "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/logs?limit=5" \\
   -H "Authorization: Bearer YOUR_API_KEY"`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'get-logs.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/logs?limit=5',
+  { headers: { 'Authorization': 'Bearer YOUR_API_KEY' } },
+);
+const { logs } = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'get_logs.py',
+        code: `import requests
+
+res = requests.get('https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/logs',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params={'limit': 5},
+)
+logs = res.json()['logs']`,
+      },
+    ],
     responseExample: `{
   "logs": [
     {
@@ -209,8 +412,37 @@ const endpoints: Endpoint[] = [
       { name: 'agentId', type: 'string', required: true, description: 'The unique identifier of the agent' },
       { name: 'period', type: 'string', required: false, description: 'Time period: "24h", "7d", "30d", or "all". Default: "30d".' },
     ],
-    codeExample: `curl -X GET "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/stats?period=7d" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X GET "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/stats?period=7d" \\
   -H "Authorization: Bearer YOUR_API_KEY"`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'get-stats.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/stats?period=7d',
+  { headers: { 'Authorization': 'Bearer YOUR_API_KEY' } },
+);
+const stats = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'get_stats.py',
+        code: `import requests
+
+res = requests.get('https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/stats',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params={'period': '7d'},
+)
+stats = res.json()`,
+      },
+    ],
     responseExample: `{
   "period": "7d",
   "totalExecutions": 336,
@@ -234,8 +466,40 @@ const endpoints: Endpoint[] = [
     params: [
       { name: 'agentId', type: 'string', required: true, description: 'The unique identifier of the agent' },
     ],
-    codeExample: `curl -X DELETE "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d" \\
+    codeTabs: [
+      {
+        label: 'cURL',
+        language: 'bash',
+        filename: 'Terminal',
+        code: `curl -X DELETE "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d" \\
   -H "Authorization: Bearer YOUR_API_KEY"`,
+      },
+      {
+        label: 'Node.js',
+        language: 'javascript',
+        filename: 'delete-agent.js',
+        code: `const res = await fetch(
+  'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d',
+  {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  },
+);
+const result = await res.json();`,
+      },
+      {
+        label: 'Python',
+        language: 'python',
+        filename: 'delete_agent.py',
+        code: `import requests
+
+res = requests.delete(
+    'https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+)
+result = res.json()`,
+      },
+    ],
     responseExample: `{
   "message": "Agent deleted successfully",
   "agentId": "agent_7f3a2b1c4d",
@@ -362,7 +626,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-agentfi-text-muted mb-3">
                   Example Request
                 </h4>
-                <CodeBlock code={endpoint.codeExample} language="bash" filename="Terminal" />
+                <CodeTabs tabs={endpoint.codeTabs} />
               </div>
 
               {/* Response example */}

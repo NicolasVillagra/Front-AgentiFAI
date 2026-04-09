@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CheckCircle2, Terminal } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { Callout } from '../Callout';
-import { CodeBlock } from '../CodeBlock';
+import { CodeTabs, CodeBlock } from '../CodeTabs';
 
 // -----------------------------------------------------------
 // Shared helpers
@@ -88,7 +88,7 @@ export function QuickStartPage() {
         </div>
       </Section>
 
-      {/* Step 1 */}
+      {/* Step 1 — Install the SDK (single CodeBlock, bash only) */}
       <Section delay={0.05}>
         <Heading id="install-the-sdk" step="1">Install the SDK</Heading>
         <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
@@ -108,14 +108,19 @@ yarn add @agentfi/sdk`}
         />
       </Section>
 
-      {/* Step 2 */}
+      {/* Step 2 — Initialize the Client (Node.js + Python tabs) */}
       <Section delay={0.08}>
         <Heading id="initialize-the-client" step="2">Initialize the Client</Heading>
         <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
           Create an AgentFi client with your API key. Find your key in the Dashboard under API Keys.
         </p>
-        <CodeBlock
-          code={`import { AgentFiClient } from '@agentfi/sdk';
+        <CodeTabs
+          tabs={[
+            {
+              label: 'Node.js',
+              language: 'typescript',
+              filename: 'src/lib/agentfi.ts',
+              code: `import { AgentFiClient } from '@agentfi/sdk';
 
 const client = new AgentFiClient({
   apiKey: process.env.AGENTFI_API_KEY,
@@ -126,43 +131,90 @@ const client = new AgentFiClient({
 
 // Verify the connection
 const health = await client.health();
-console.log('AgentFi is', health.status);`}
-          language="typescript"
-          filename="src/lib/agentfi.ts"
+console.log('AgentFi is', health.status);`,
+            },
+            {
+              label: 'Python',
+              language: 'python',
+              filename: 'main.py',
+              code: `from agentfi import AgentFiClient
+
+client = AgentFiClient(api_key="your-api-key")
+
+# Verify the connection
+health = await client.health()
+print(f"AgentFi is {health.status}")`,
+            },
+          ]}
         />
       </Section>
 
-      {/* Step 3 */}
+      {/* Step 3 — Create Your Agent (Node.js + Python + cURL tabs) */}
       <Section delay={0.11}>
         <Heading id="create-your-agent" step="3">Create Your Agent</Heading>
         <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
           Describe what you want your agent to do. The Guardian system validates it and automatically selects the right tools.
         </p>
-        <CodeBlock
-          code={`const agent = await client.agents.create({
+        <CodeTabs
+          tabs={[
+            {
+              label: 'Node.js',
+              language: 'typescript',
+              filename: 'src/create-agent.ts',
+              code: `const agent = await client.agents.create({
   prompt: "Monitor SOL/USDC price every hour. Buy 0.5 SOL when price drops below $140 and sell when it goes above $180.",
   riskLevel: 'medium',
   schedule: '0 * * * *', // every hour
 });
 
 console.log(\`Agent \${agent.name} created with ID: \${agent.id}\`);
-console.log('Status:', agent.status); // → "running"`}
-          language="typescript"
-          filename="src/create-agent.ts"
+console.log('Status:', agent.status); // → "running"`,
+            },
+            {
+              label: 'Python',
+              language: 'python',
+              filename: 'main.py',
+              code: `agent = await client.agents.create(
+    prompt="Track top 10 Solana tokens by volume. Alert me if any moves more than 15% in 1 hour.",
+    risk_level="low",
+    schedule="*/5 * * * *",  # every 5 minutes
+)
+print(f"Agent {agent.name} is {agent.status}")`,
+            },
+            {
+              label: 'cURL',
+              language: 'bash',
+              filename: 'Terminal',
+              code: `curl -X POST https://api.agentfi.dev/v1/agents \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "prompt": "Monitor SOL/USDC price every hour. Buy 0.5 SOL when price drops below $140.",
+    "riskLevel": "medium",
+    "schedule": "0 * * * *",
+    "userWallet": "your-wallet-address"
+  }'`,
+            },
+          ]}
         />
         <Callout variant="tip" title="Prompt Tips">
           Be specific about what you want the agent to do. Include trigger conditions, actions, and constraints. The more detail you provide, the better the agent will perform.
         </Callout>
       </Section>
 
-      {/* Step 4 */}
+      {/* Step 4 — Monitor & Chat (Node.js + Python tabs) */}
       <Section delay={0.14}>
         <Heading id="monitor-and-chat" step="4">Monitor & Chat</Heading>
         <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
           Once running, you can monitor execution logs and chat with your agent in real time.
         </p>
-        <CodeBlock
-          code={`// Get execution logs
+        <CodeTabs
+          tabs={[
+            {
+              label: 'Node.js',
+              language: 'typescript',
+              filename: 'src/monitor.ts',
+              code: `// Get execution logs
 const logs = await client.agents.logs(agent.id, {
   limit: 10,
   status: 'success',
@@ -180,61 +232,24 @@ const response = await client.agents.chat(agent.id, {
   message: "What's the current SOL price and should I adjust my strategy?",
 });
 
-console.log(response.content);`}
-          language="typescript"
-          filename="src/monitor.ts"
-        />
-      </Section>
+console.log(response.content);`,
+            },
+            {
+              label: 'Python',
+              language: 'python',
+              filename: 'main.py',
+              code: `# Stream execution logs
+async for event in client.agents.stream(agent.id):
+    print(f"[{event.type}] {event.data}")
 
-      {/* Python alternative */}
-      <Section delay={0.17}>
-        <Heading id="using-python" step="Python">Using Python</Heading>
-        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
-          The same workflow is available in Python with full async support.
-        </p>
-        <CodeBlock
-          code={`import asyncio
-from agentfi import AgentFiClient
-
-async def main():
-    client = AgentFiClient(api_key="your-api-key")
-    
-    # Create agent
-    agent = await client.agents.create(
-        prompt="Track top 10 Solana tokens by volume. Alert me if any moves more than 15% in 1 hour.",
-        risk_level="low",
-        schedule="*/5 * * * *",  # every 5 minutes
-    )
-    print(f"Agent {agent.name} is {agent.status}")
-    
-    # Stream logs
-    async for event in client.agents.stream(agent.id):
-        print(f"[{event.type}] {event.data}")
-
-asyncio.run(main())`}
-          language="python"
-          filename="main.py"
-        />
-      </Section>
-
-      {/* cURL alternative */}
-      <Section delay={0.2}>
-        <Heading id="using-curl" step="cURL">Using cURL</Heading>
-        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
-          If you prefer working directly with the REST API:
-        </p>
-        <CodeBlock
-          code={`curl -X POST https://api.agentfi.dev/v1/agents \\
-  -H "Authorization: Bearer YOUR_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "prompt": "Monitor SOL/USDC price every hour. Buy 0.5 SOL when price drops below $140.",
-    "riskLevel": "medium",
-    "schedule": "0 * * * *",
-    "userWallet": "your-wallet-address"
-  }'`}
-          language="bash"
-          filename="Terminal"
+# Chat with your agent
+response = await client.agents.chat(
+    agent.id,
+    message="What's the current SOL price and should I adjust my strategy?",
+)
+print(response.content)`,
+            },
+          ]}
         />
         <Callout variant="success" title="You're done!">
           Your agent is now running autonomously on Solana. Check the dashboard to see live execution logs, or use the chat API to interact with your agent at any time.

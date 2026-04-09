@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Callout } from '../Callout';
 import { CodeBlock } from '../CodeBlock';
+import { CodeTabs } from '../CodeTabs';
 
 // -----------------------------------------------------------
 const fade = {
@@ -34,20 +35,45 @@ export function AuthenticationPage() {
           <code className="text-xs bg-agentfi-border/40 px-1 py-0.5 rounded font-mono mx-1">Authorization</code> header
           as a Bearer token.
         </p>
-        <CodeBlock
-          code={`# Using your API key in a request
-curl -X GET "https://api.agentfi.dev/v1/agents" \\
-  -H "Authorization: Bearer af_live_sk_abc123def456..." \\
-  -H "Content-Type: application/json"
+        <CodeTabs tabs={[
+          {
+            label: 'cURL',
+            language: 'bash',
+            code: `curl -X GET "https://api.agentfi.dev/v1/agents" \
+  -H "Authorization: Bearer af_live_sk_abc123def456..." \
+  -H "Content-Type: application/json"`,
+            filename: 'Terminal',
+          },
+          {
+            label: 'Node.js',
+            language: 'javascript',
+            code: `const response = await fetch('https://api.agentfi.dev/v1/agents', {
+  headers: {
+    'Authorization': 'Bearer af_live_sk_abc123def456...',
+    'Content-Type': 'application/json',
+  },
+});
 
-# Response
-{
-  "agents": [...],
-  "total": 5
-}`}
-          language="bash"
-          filename="Terminal"
-        />
+const data = await response.json();`,
+            filename: 'index.js',
+          },
+          {
+            label: 'Python',
+            language: 'python',
+            code: `import requests
+
+response = requests.get(
+    'https://api.agentfi.dev/v1/agents',
+    headers={
+        'Authorization': 'Bearer af_live_sk_abc123def456...',
+        'Content-Type': 'application/json',
+    },
+)
+
+data = response.json()`,
+            filename: 'auth.py',
+          },
+        ]} />
 
         <h3 className="text-base font-medium text-agentfi-text mt-8 mb-3">
           Managing API Keys
