@@ -476,3 +476,47 @@ Stage Summary:
 - Interactive features: Cmd+K search, expandable endpoint/tool cards, animated sidebar
 - Responsive layout with mobile Sheet sidebar
 - Zero lint errors, clean compilation verified
+
+---
+Task ID: 26
+Agent: Main Coordinator
+Task: Update 4 doc pages to match new design pattern (remove hero h1, add scroll-mt-20 + IDs, update Section component)
+
+Work Log:
+- Read OverviewPage.tsx and QuickStartPage.tsx as reference for new design pattern
+- Updated AuthenticationPage.tsx:
+  - Updated Section component to accept delay prop (duration: 0.35)
+  - Removed h1 "Authentication" hero section
+  - Added IDs + scroll-mt-20 to 4 h2 headings: api-key-auth, wallet-auth, sdk-configuration, security
+  - Added staggered delays: 0, 0.05, 0.1, 0.15
+- Updated ToolsReferencePage.tsx:
+  - Added fade variant + Section helper component with delay support
+  - Removed h1 "Tools Reference" hero (kept Callout)
+  - Replaced motion.div sections with Section component
+  - Added IDs + scroll-mt-20 to 2 h2 headings: built-in-tools, custom-tools
+  - Added staggered delays: 0, 0.05, 0.1
+- Updated ConfigurationPage.tsx:
+  - Updated Section component to accept delay prop (duration: 0.35)
+  - Removed h1 "Configuration" hero section
+  - Added IDs + scroll-mt-20 to 4 h2 headings: agent-options, risk-levels, scheduling, env-variables
+  - Added staggered delays: 0, 0.05, 0.1, 0.15
+- Updated SdksPage.tsx:
+  - Updated Section component to accept delay prop (duration: 0.35)
+  - Removed h1 "SDKs" hero section
+  - Added IDs + scroll-mt-20 to 4 h2 headings: javascript-sdk, react-hooks, python-sdk, sdk-features
+  - Added staggered delays: 0, 0.05, 0.1, 0.15
+- Ran lint: zero errors
+
+Files modified:
+- src/components/docs/pages/AuthenticationPage.tsx
+- src/components/docs/pages/ToolsReferencePage.tsx
+- src/components/docs/pages/ConfigurationPage.tsx
+- src/components/docs/pages/SdksPage.tsx
+
+Stage Summary:
+- All 4 doc pages now match the OverviewPage/QuickStartPage design pattern
+- Duplicate h1 heroes removed (DocsView.tsx renders them automatically)
+- All h2 headings have anchor IDs for right-side TOC navigation
+- scroll-mt-20 enables correct scroll positioning with sticky header
+- Section components use staggered delays for polished entrance animations
+- Zero lint errors, clean compilation

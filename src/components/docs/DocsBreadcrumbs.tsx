@@ -16,23 +16,23 @@ interface DocsBreadcrumbsProps {
 
 export function DocsBreadcrumbs({ items }: DocsBreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm">
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
 
         return (
-          <div key={index} className="flex items-center gap-1.5">
+          <div key={index} className="flex items-center gap-1">
             {index === 0 ? (
               <button
                 onClick={item.onClick}
                 className="flex items-center text-agentfi-text-muted hover:text-agentfi-text transition-colors"
                 aria-label="Home"
               >
-                <Home className="h-3.5 w-3.5" />
+                <Home className="size-3.5" />
               </button>
             ) : (
               <>
-                <ChevronRight className="h-3 w-3 text-agentfi-text-muted" />
+                <ChevronRight className="size-3 text-agentfi-text-muted/60" />
                 {isLast ? (
                   <span className="text-agentfi-text font-medium">
                     {item.label}

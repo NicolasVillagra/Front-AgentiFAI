@@ -11,9 +11,9 @@ const fade = {
   animate: { opacity: 1, y: 0 },
 };
 
-function Section({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Section({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.3 }} className={className}>
+    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.35, delay }} className={className}>
       {children}
     </motion.section>
   );
@@ -25,22 +25,9 @@ function Section({ children, className = '' }: { children: React.ReactNode; clas
 export function ConfigurationPage() {
   return (
     <div className="space-y-12">
-      {/* Hero */}
-      <Section>
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight text-agentfi-text">
-            Configuration
-          </h1>
-          <p className="text-lg text-agentfi-text-secondary leading-relaxed max-w-2xl">
-            Fine-tune your agent&apos;s behavior through configuration options including
-            risk levels, scheduling, environment variables, and more.
-          </p>
-        </div>
-      </Section>
-
       {/* Agent Options */}
       <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+        <h2 id="agent-options" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Agent Options
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">
@@ -84,8 +71,8 @@ export function ConfigurationPage() {
       </Section>
 
       {/* Risk Levels */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.05}>
+        <h2 id="risk-levels" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Risk Levels
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-6">
@@ -186,8 +173,8 @@ export function ConfigurationPage() {
       </Section>
 
       {/* Scheduling */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.1}>
+        <h2 id="scheduling" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Scheduling
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">
@@ -231,8 +218,8 @@ await client.agents.resume(agentId);`}
       </Section>
 
       {/* Environment Variables */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.15}>
+        <h2 id="env-variables" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Environment Variables
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">

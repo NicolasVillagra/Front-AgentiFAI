@@ -10,9 +10,9 @@ const fade = {
   animate: { opacity: 1, y: 0 },
 };
 
-function Section({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Section({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.3 }} className={className}>
+    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.35, delay }} className={className}>
       {children}
     </motion.section>
   );
@@ -24,23 +24,9 @@ function Section({ children, className = '' }: { children: React.ReactNode; clas
 export function AuthenticationPage() {
   return (
     <div className="space-y-12">
-      {/* Hero */}
-      <Section>
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight text-agentfi-text">
-            Authentication
-          </h1>
-          <p className="text-lg text-agentfi-text-secondary leading-relaxed max-w-2xl">
-            AgentFi supports two authentication methods: API keys for server-side
-            integrations and Solana wallet signatures for decentralized
-            applications.
-          </p>
-        </div>
-      </Section>
-
       {/* API Key Auth */}
       <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+        <h2 id="api-key-auth" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           API Key Authentication
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">
@@ -90,8 +76,8 @@ curl -X GET "https://api.agentfi.dev/v1/agents" \\
       </Section>
 
       {/* Wallet Auth */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.05}>
+        <h2 id="wallet-auth" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Solana Wallet Authentication
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">
@@ -155,8 +141,8 @@ function AgentFiApp() {
       </Section>
 
       {/* SDK Auth */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.1}>
+        <h2 id="sdk-configuration" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           SDK Configuration
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">
@@ -174,8 +160,8 @@ AGENTFI_WALLET=your-solana-wallet-address`}
       </Section>
 
       {/* Security Best Practices */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.15}>
+        <h2 id="security" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Security Best Practices
         </h2>
         <div className="space-y-3">

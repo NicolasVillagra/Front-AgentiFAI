@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, FileCode2 } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { cn } from '@/lib/utils';
@@ -32,59 +31,48 @@ export function CodeBlock({
   }, [code]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className="glass-card overflow-hidden rounded-lg"
-    >
-      {/* macOS-style title bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-agentfi-border bg-agentfi-bg-secondary">
-        <div className="flex items-center gap-2">
+    <div className="my-5 rounded-xl border border-agentfi-border overflow-hidden bg-[#0c0c0e]">
+      {/* Title bar */}
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-agentfi-border bg-agentfi-card/50">
+        <div className="flex items-center gap-2.5">
+          {/* Traffic lights */}
           <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-            <div className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-            <div className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+            <div className="size-2.5 rounded-full bg-zinc-700/80" />
+            <div className="size-2.5 rounded-full bg-zinc-700/80" />
+            <div className="size-2.5 rounded-full bg-zinc-700/80" />
           </div>
+          {/* Filename */}
           {filename && (
-            <span className="ml-2 text-xs text-agentfi-text-muted font-mono">
-              {filename}
-            </span>
+            <div className="flex items-center gap-1.5 ml-1">
+              <FileCode2 className="size-3 text-agentfi-text-muted" />
+              <span className="text-xs text-agentfi-text-muted font-mono">
+                {filename}
+              </span>
+            </div>
           )}
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-agentfi-text-muted font-mono mr-2">
+
+        <div className="flex items-center gap-3">
+          {/* Language badge */}
+          <span className="text-[10px] uppercase tracking-wider text-agentfi-text-muted font-semibold">
             {language}
           </span>
+          {/* Copy button */}
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-2 py-1 rounded-md text-xs text-agentfi-text-muted hover:text-agentfi-text hover:bg-agentfi-border transition-colors"
+            className="flex items-center gap-1.5 px-2 py-1 rounded-md text-xs text-agentfi-text-muted hover:text-agentfi-text hover:bg-agentfi-border/50 transition-all duration-150"
           >
-            <AnimatePresence mode="wait">
-              {copied ? (
-                <motion.span
-                  key="check"
-                  initial={{ scale: 0.5, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.5, opacity: 0 }}
-                  className="flex items-center gap-1 text-emerald-400"
-                >
-                  <Check className="h-3 w-3" />
-                  Copied
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="copy"
-                  initial={{ scale: 0.5, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.5, opacity: 0 }}
-                  className="flex items-center gap-1"
-                >
-                  <Copy className="h-3 w-3" />
-                  Copy
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {copied ? (
+              <>
+                <Check className="size-3 text-emerald-400" />
+                <span className="text-emerald-400">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="size-3" />
+                <span>Copy</span>
+              </>
+            )}
           </button>
         </div>
       </div>
@@ -97,22 +85,23 @@ export function CodeBlock({
           showLineNumbers={showLineNumbers}
           customStyle={{
             margin: 0,
-            padding: '1rem',
-            background: '#09090B',
+            padding: '1rem 1.25rem',
+            background: 'transparent',
             fontSize: '0.8125rem',
-            lineHeight: '1.6',
+            lineHeight: '1.7',
           }}
           lineNumberStyle={{
             minWidth: '2.5em',
-            paddingRight: '1em',
+            paddingRight: '1.5em',
             color: '#3F3F46',
             userSelect: 'none',
+            fontSize: '0.75rem',
           }}
-          className={cn('!bg-agentfi-bg')}
+          className={cn('!bg-transparent')}
         >
           {code.trim()}
         </SyntaxHighlighter>
       </div>
-    </motion.div>
+    </div>
   );
 }

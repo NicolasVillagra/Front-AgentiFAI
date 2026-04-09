@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Callout } from '../Callout';
 import { CodeBlock } from '../CodeBlock';
@@ -59,7 +59,7 @@ const endpoints: Endpoint[] = [
   "agent": {
     "id": "agent_7f3a2b1c4d",
     "name": "SOL Price Monitor",
-    "description": "Monitors SOL/USDC price every 30 minutes and sends alerts on significant changes.",
+    "description": "Monitors SOL/USDC price every 30 minutes and sends alerts.",
     "status": "running",
     "riskLevel": "low",
     "schedule": "*/30 * * * *",
@@ -113,14 +113,12 @@ const endpoints: Endpoint[] = [
     responseExample: `{
   "id": "agent_7f3a2b1c4d",
   "name": "SOL Price Monitor",
-  "description": "Monitors SOL/USDC price every 30 minutes...",
   "status": "running",
   "riskLevel": "low",
   "schedule": "*/30 * * * *",
-  "personality": "Analytical and precise. Focuses on data-driven insights.",
   "tools": [
-    { "name": "get_token_price", "description": "Fetches real-time token prices", "tested": true },
-    { "name": "send_notification", "description": "Sends alerts via configured channels", "tested": true }
+    { "name": "get_token_price", "tested": true },
+    { "name": "send_notification", "tested": true }
   ],
   "stats": {
     "totalExecutions": 142,
@@ -143,12 +141,7 @@ const endpoints: Endpoint[] = [
     codeExample: `curl -X POST "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/execute" \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{
-    "params": {
-      "token": "SOL",
-      "alertThreshold": 5
-    }
-  }'`,
+  -d '{"params": {"token": "SOL", "alertThreshold": 5}}'`,
     responseExample: `{
   "executionId": "exec_9c8b7a6d",
   "status": "running",
@@ -170,13 +163,11 @@ const endpoints: Endpoint[] = [
     codeExample: `curl -X POST "https://api.agentfi.dev/v1/agents/agent_7f3a2b1c4d/chat" \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{
-    "message": "What was the SOL price 6 hours ago and how does it compare to now?"
-  }'`,
+  -d '{"message": "What was the SOL price 6 hours ago?"}'`,
     responseExample: `{
   "messageId": "msg_a1b2c3d4",
   "role": "agent",
-  "content": "Six hours ago, SOL was trading at $148.20. Currently, it's at $152.85, representing a 3.14% increase. This is within the normal volatility range for the 6-hour window.",
+  "content": "Six hours ago, SOL was at $148.20. Currently $152.85, a 3.14% increase.",
   "toolsUsed": ["get_token_price", "get_price_history"],
   "tokensUsed": 245,
   "timestamp": "2025-01-15T14:31:12Z"
@@ -202,15 +193,7 @@ const endpoints: Endpoint[] = [
       "startedAt": "2025-01-15T14:00:00Z",
       "finishedAt": "2025-01-15T14:00:03Z",
       "status": "success",
-      "resultSummary": "Checked SOL price ($152.85). No alert triggered (within threshold).",
-      "actionsTaken": [
-        {
-          "tool": "get_token_price",
-          "input": { "tokenMint": "So11111111111111111111111111111111", "vsToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" },
-          "output": { "price": 152.85, "change24h": 3.14 },
-          "timestamp": "2025-01-15T14:00:01Z"
-        }
-      ],
+      "resultSummary": "Checked SOL price ($152.85). No alert triggered.",
       "tokensUsed": 180
     }
   ]
@@ -262,12 +245,21 @@ const endpoints: Endpoint[] = [
 ];
 
 // -----------------------------------------------------------
-// Method color mapping
+// Method style mapping
 // -----------------------------------------------------------
-const methodColors: Record<string, { badge: string; border: string }> = {
-  POST: { badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20', border: 'border-l-emerald-500' },
-  GET: { badge: 'bg-sky-400/10 text-sky-400 border-sky-400/20', border: 'border-l-sky-400' },
-  DELETE: { badge: 'bg-red-500/10 text-red-400 border-red-500/20', border: 'border-l-red-500' },
+const methodStyles: Record<string, { badge: string; accent: string }> = {
+  POST: {
+    badge: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
+    accent: 'border-l-emerald-500',
+  },
+  GET: {
+    badge: 'bg-sky-400/10 text-sky-400 border border-sky-400/20',
+    accent: 'border-l-sky-400',
+  },
+  DELETE: {
+    badge: 'bg-red-500/10 text-red-400 border border-red-500/20',
+    accent: 'border-l-red-500',
+  },
 };
 
 // -----------------------------------------------------------
@@ -275,32 +267,33 @@ const methodColors: Record<string, { badge: string; border: string }> = {
 // -----------------------------------------------------------
 function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
   const [expanded, setExpanded] = useState(false);
-  const colors = methodColors[endpoint.method];
+  const style = methodStyles[endpoint.method];
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
-      className="glass-card overflow-hidden"
+      className={cn('rounded-xl border overflow-hidden', expanded ? 'border-zinc-500' : 'border-agentfi-border', style.accent, 'border-l-2')}
     >
       <button
         onClick={() => setExpanded(!expanded)}
-        className="flex items-center gap-3 w-full p-4 text-left hover:bg-agentfi-border/10 transition-colors"
+        className="flex items-center gap-3 w-full p-4 text-left hover:bg-white/[0.02] transition-colors"
       >
-        <div className={cn('rounded-md border px-2 py-1 text-xs font-bold font-mono', colors.badge)}>
+        <span className={cn('rounded-md px-2 py-0.5 text-[11px] font-bold font-mono shrink-0', style.badge)}>
           {endpoint.method}
-        </div>
+        </span>
         <code className="text-sm font-mono text-agentfi-text flex-1 truncate">
           {endpoint.path}
         </code>
-        <span className="text-sm text-agentfi-text-secondary hidden sm:inline">
+        <span className="text-sm text-agentfi-text-secondary hidden md:inline shrink-0">
           {endpoint.title}
         </span>
         <motion.div
           animate={{ rotate: expanded ? 180 : 0 }}
           transition={{ duration: 0.15 }}
+          className="shrink-0"
         >
-          <ChevronDown className="h-4 w-4 text-agentfi-text-muted" />
+          <ChevronDown className="size-4 text-agentfi-text-muted" />
         </motion.div>
       </button>
 
@@ -313,7 +306,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="border-t border-agentfi-border p-4 space-y-5">
+            <div className="border-t border-agentfi-border p-5 space-y-6">
               {/* Description */}
               <p className="text-sm text-agentfi-text-secondary leading-relaxed">
                 {endpoint.description}
@@ -322,36 +315,38 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
               {/* Parameters table */}
               {endpoint.params.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-medium uppercase tracking-wider text-agentfi-text-muted mb-3">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-agentfi-text-muted mb-3">
                     Parameters
                   </h4>
                   <div className="rounded-lg border border-agentfi-border overflow-hidden">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="bg-agentfi-bg-secondary">
-                          <th className="text-left px-3 py-2 text-xs font-medium text-agentfi-text-muted">Name</th>
-                          <th className="text-left px-3 py-2 text-xs font-medium text-agentfi-text-muted">Type</th>
-                          <th className="text-left px-3 py-2 text-xs font-medium text-agentfi-text-muted hidden sm:table-cell">Required</th>
-                          <th className="text-left px-3 py-2 text-xs font-medium text-agentfi-text-muted">Description</th>
+                        <tr className="bg-agentfi-bg-secondary/80">
+                          <th className="text-left px-3.5 py-2.5 text-xs font-medium text-agentfi-text-muted">Name</th>
+                          <th className="text-left px-3.5 py-2.5 text-xs font-medium text-agentfi-text-muted">Type</th>
+                          <th className="text-left px-3.5 py-2.5 text-xs font-medium text-agentfi-text-muted hidden sm:table-cell">Required</th>
+                          <th className="text-left px-3.5 py-2.5 text-xs font-medium text-agentfi-text-muted">Description</th>
                         </tr>
                       </thead>
-                      <tbody>
-                        {endpoint.params.map((param, i) => (
-                          <tr key={param.name} className={cn('border-t border-agentfi-border', i % 2 === 1 && 'bg-agentfi-bg-secondary/50')}>
-                            <td className="px-3 py-2">
+                      <tbody className="divide-y divide-agentfi-border">
+                        {endpoint.params.map((param) => (
+                          <tr key={param.name} className="hover:bg-agentfi-card/50 transition-colors">
+                            <td className="px-3.5 py-2.5">
                               <code className="text-xs font-mono text-agentfi-text">{param.name}</code>
                             </td>
-                            <td className="px-3 py-2 text-xs text-agentfi-text-muted font-mono">
-                              {param.type}
+                            <td className="px-3.5 py-2.5">
+                              <span className="text-[11px] font-mono text-agentfi-text-muted bg-agentfi-border/30 px-1.5 py-0.5 rounded">
+                                {param.type}
+                              </span>
                             </td>
-                            <td className="px-3 py-2 hidden sm:table-cell">
+                            <td className="px-3.5 py-2.5 hidden sm:table-cell">
                               {param.required ? (
                                 <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 border-red-500/20 text-red-400">Required</Badge>
                               ) : (
                                 <span className="text-xs text-agentfi-text-muted">Optional</span>
                               )}
                             </td>
-                            <td className="px-3 py-2 text-xs text-agentfi-text-secondary">
+                            <td className="px-3.5 py-2.5 text-xs text-agentfi-text-secondary leading-relaxed">
                               {param.description}
                             </td>
                           </tr>
@@ -364,7 +359,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
 
               {/* Request example */}
               <div>
-                <h4 className="text-xs font-medium uppercase tracking-wider text-agentfi-text-muted mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-agentfi-text-muted mb-3">
                   Example Request
                 </h4>
                 <CodeBlock code={endpoint.codeExample} language="bash" filename="Terminal" />
@@ -372,7 +367,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
 
               {/* Response example */}
               <div>
-                <h4 className="text-xs font-medium uppercase tracking-wider text-agentfi-text-muted mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-agentfi-text-muted mb-3">
                   Response
                 </h4>
                 <CodeBlock code={endpoint.responseExample} language="json" filename="response.json" />
@@ -390,36 +385,28 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
 // -----------------------------------------------------------
 export function ApiReferencePage() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
+      {/* Intro */}
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="space-y-4"
+        transition={{ duration: 0.3 }}
       >
-        <h1 className="text-3xl font-bold tracking-tight text-agentfi-text">
-          API Reference
-        </h1>
-        <p className="text-lg text-agentfi-text-secondary leading-relaxed max-w-2xl">
-          Complete reference for the AgentFi REST API. All endpoints require
-          authentication via API key or Solana wallet signature.
-        </p>
-
-        <div className="flex items-center gap-2 text-sm">
-          <Badge variant="outline" className="border-agentfi-border text-agentfi-text-muted text-xs">
+        <div className="flex items-center gap-2 mb-4">
+          <Badge variant="outline" className="border-agentfi-border text-agentfi-text-muted text-xs font-mono">
             Base URL
           </Badge>
           <code className="text-sm font-mono text-agentfi-text-secondary">
             https://api.agentfi.dev
           </code>
         </div>
-
         <Callout variant="info" title="Rate Limits">
-          The API enforces rate limits of 100 requests/minute on the free tier and 1,000 requests/minute on Pro. Exceeding the limit returns a <code className="text-xs bg-agentfi-border/40 px-1 py-0.5 rounded font-mono">429 Too Many Requests</code> response.
+          The API enforces rate limits of <strong>100 req/min</strong> on the free tier and <strong>1,000 req/min</strong> on Pro. Exceeding returns a <code className="text-xs bg-agentfi-border/30 px-1.5 py-0.5 rounded font-mono">429 Too Many Requests</code> response.
         </Callout>
       </motion.div>
 
       {/* Endpoints */}
-      <div className="space-y-3">
+      <div id="endpoints" className="space-y-3 scroll-mt-20">
         {endpoints.map((endpoint) => (
           <EndpointCard key={endpoint.id} endpoint={endpoint} />
         ))}

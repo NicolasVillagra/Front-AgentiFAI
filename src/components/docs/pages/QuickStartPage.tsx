@@ -1,21 +1,40 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Terminal } from 'lucide-react';
 import { Callout } from '../Callout';
 import { CodeBlock } from '../CodeBlock';
 
 // -----------------------------------------------------------
+// Shared helpers
+// -----------------------------------------------------------
 const fade = {
-  initial: { opacity: 0, y: 8 },
+  initial: { opacity: 0, y: 10 },
   animate: { opacity: 1, y: 0 },
 };
 
-function Section({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Section({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.3 }} className={className}>
+    <motion.section
+      variants={fade}
+      initial="initial"
+      animate="animate"
+      transition={{ duration: 0.35, delay }}
+      className={className}
+    >
       {children}
     </motion.section>
+  );
+}
+
+function Heading({ id, step, children }: { id: string; step: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="text-xl font-semibold text-agentfi-text tracking-tight scroll-mt-20">
+      <span className="inline-flex items-center justify-center size-7 rounded-lg bg-agentfi-border/40 text-xs font-mono text-agentfi-text-muted mr-2.5 align-middle">
+        {step}
+      </span>
+      {children}
+    </h2>
   );
 }
 
@@ -25,62 +44,54 @@ function Section({ children, className = '' }: { children: React.ReactNode; clas
 export function QuickStartPage() {
   return (
     <div className="space-y-12">
-      {/* Hero */}
-      <Section>
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight text-agentfi-text">
-            Quick Start
-          </h1>
-          <p className="text-lg text-agentfi-text-secondary leading-relaxed max-w-2xl">
-            Build your first autonomous agent in under 5 minutes. Follow these
-            four steps to go from idea to a running agent on Solana.
-          </p>
-        </div>
-      </Section>
-
       {/* Prerequisites */}
       <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          Prerequisites
-        </h2>
-        <div className="glass-card p-5 space-y-3">
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-            <div>
-              <p className="text-sm font-medium text-agentfi-text">Node.js 18+</p>
-              <p className="text-xs text-agentfi-text-muted mt-0.5">
-                Required for the JavaScript SDK. Check with <code className="text-xs bg-agentfi-border/40 px-1 py-0.5 rounded font-mono">node --version</code>
-              </p>
+        <div className="mb-5">
+          <h2 id="prerequisites" className="text-xl font-semibold text-agentfi-text tracking-tight scroll-mt-20">
+            Prerequisites
+          </h2>
+          <p className="text-sm text-agentfi-text-secondary mt-2">
+            Make sure you have these tools installed before getting started.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            {
+              title: 'Node.js 18+',
+              desc: 'Required for the JS SDK',
+              hint: 'node --version',
+            },
+            {
+              title: 'Solana Wallet',
+              desc: 'Phantom or Solflare with some SOL',
+              hint: 'devnet or mainnet',
+            },
+            {
+              title: 'AgentFi Account',
+              desc: 'Sign up to get your API key',
+              hint: 'Free tier: 100 executions/mo',
+            },
+          ].map((req) => (
+            <div key={req.title} className="glass-card p-4">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="size-4 text-emerald-500 mt-0.5 shrink-0" />
+                <div>
+                  <p className="text-sm font-medium text-agentfi-text">{req.title}</p>
+                  <p className="text-xs text-agentfi-text-muted mt-0.5">{req.desc}</p>
+                  <code className="inline-block mt-1.5 text-[10px] bg-agentfi-border/30 px-1.5 py-0.5 rounded font-mono text-agentfi-text-muted">
+                    {req.hint}
+                  </code>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-            <div>
-              <p className="text-sm font-medium text-agentfi-text">Solana Wallet</p>
-              <p className="text-xs text-agentfi-text-muted mt-0.5">
-                Phantom or Solflare wallet for deploying agents on-chain. You&apos;ll need some SOL for transaction fees.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-            <div>
-              <p className="text-sm font-medium text-agentfi-text">AgentFi Account</p>
-              <p className="text-xs text-agentfi-text-muted mt-0.5">
-                Sign up at agentfi.dev to get your API key. Free tier includes 100 agent executions/month.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </Section>
 
       {/* Step 1 */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          <span className="text-agentfi-text-muted font-mono text-sm mr-2">01</span>
-          Install the SDK
-        </h2>
-        <p className="text-sm text-agentfi-text-secondary mb-4">
+      <Section delay={0.05}>
+        <Heading id="install-the-sdk" step="1">Install the SDK</Heading>
+        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
           Install the AgentFi SDK using your preferred package manager.
         </p>
         <CodeBlock
@@ -98,13 +109,10 @@ yarn add @agentfi/sdk`}
       </Section>
 
       {/* Step 2 */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          <span className="text-agentfi-text-muted font-mono text-sm mr-2">02</span>
-          Initialize the Client
-        </h2>
-        <p className="text-sm text-agentfi-text-secondary mb-4">
-          Create an AgentFi client with your API key. You can find your API key in the dashboard under Settings.
+      <Section delay={0.08}>
+        <Heading id="initialize-the-client" step="2">Initialize the Client</Heading>
+        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
+          Create an AgentFi client with your API key. Find your key in the Dashboard under API Keys.
         </p>
         <CodeBlock
           code={`import { AgentFiClient } from '@agentfi/sdk';
@@ -125,13 +133,10 @@ console.log('AgentFi is', health.status);`}
       </Section>
 
       {/* Step 3 */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          <span className="text-agentfi-text-muted font-mono text-sm mr-2">03</span>
-          Create Your Agent
-        </h2>
-        <p className="text-sm text-agentfi-text-secondary mb-4">
-          Describe what you want your agent to do. The Guardian system will validate it and automatically select the right tools.
+      <Section delay={0.11}>
+        <Heading id="create-your-agent" step="3">Create Your Agent</Heading>
+        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
+          Describe what you want your agent to do. The Guardian system validates it and automatically selects the right tools.
         </p>
         <CodeBlock
           code={`const agent = await client.agents.create({
@@ -145,19 +150,16 @@ console.log('Status:', agent.status); // → "running"`}
           language="typescript"
           filename="src/create-agent.ts"
         />
-        <Callout variant="tip" title="Prompt Tips" className="mt-4">
-          Be specific about what you want the agent to do. Include trigger conditions, actions, and any constraints. The more detail you provide, the better the agent will perform.
+        <Callout variant="tip" title="Prompt Tips">
+          Be specific about what you want the agent to do. Include trigger conditions, actions, and constraints. The more detail you provide, the better the agent will perform.
         </Callout>
       </Section>
 
       {/* Step 4 */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          <span className="text-agentfi-text-muted font-mono text-sm mr-2">04</span>
-          Monitor &amp; Chat
-        </h2>
-        <p className="text-sm text-agentfi-text-secondary mb-4">
-          Once your agent is running, you can monitor its execution logs and chat with it in real time.
+      <Section delay={0.14}>
+        <Heading id="monitor-and-chat" step="4">Monitor & Chat</Heading>
+        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
+          Once running, you can monitor execution logs and chat with your agent in real time.
         </p>
         <CodeBlock
           code={`// Get execution logs
@@ -185,11 +187,9 @@ console.log(response.content);`}
       </Section>
 
       {/* Python alternative */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          Using Python
-        </h2>
-        <p className="text-sm text-agentfi-text-secondary mb-4">
+      <Section delay={0.17}>
+        <Heading id="using-python" step="Python">Using Python</Heading>
+        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
           The same workflow is available in Python with full async support.
         </p>
         <CodeBlock
@@ -218,12 +218,10 @@ asyncio.run(main())`}
       </Section>
 
       {/* cURL alternative */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
-          Using cURL
-        </h2>
-        <p className="text-sm text-agentfi-text-secondary mb-4">
-          If you prefer working directly with the REST API, here&apos;s the equivalent cURL command.
+      <Section delay={0.2}>
+        <Heading id="using-curl" step="cURL">Using cURL</Heading>
+        <p className="text-sm text-agentfi-text-secondary mt-2 mb-4">
+          If you prefer working directly with the REST API:
         </p>
         <CodeBlock
           code={`curl -X POST https://api.agentfi.dev/v1/agents \\

@@ -12,9 +12,9 @@ const fade = {
   animate: { opacity: 1, y: 0 },
 };
 
-function Section({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Section({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.3 }} className={className}>
+    <motion.section variants={fade} initial="initial" animate="animate" transition={{ duration: 0.35, delay }} className={className}>
       {children}
     </motion.section>
   );
@@ -26,25 +26,11 @@ function Section({ children, className = '' }: { children: React.ReactNode; clas
 export function SdksPage() {
   return (
     <div className="space-y-12">
-      {/* Hero */}
-      <Section>
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight text-agentfi-text">
-            SDKs
-          </h1>
-          <p className="text-lg text-agentfi-text-secondary leading-relaxed max-w-2xl">
-            Official SDKs for JavaScript/TypeScript and Python. Both provide
-            full access to the AgentFi API with type safety, retries, and
-            convenient abstractions.
-          </p>
-        </div>
-      </Section>
-
       {/* JavaScript/TypeScript SDK */}
       <Section>
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <h2 className="text-xl font-semibold text-agentfi-text">
+            <h2 id="javascript-sdk" className="text-xl font-semibold text-agentfi-text scroll-mt-20">
               JavaScript / TypeScript
             </h2>
             <Badge variant="outline" className="text-xs border-agentfi-border text-agentfi-text-muted">
@@ -123,8 +109,8 @@ console.log(\`SOL spent: \${stats.totalSolSpent} SOL\`);`}
       </Section>
 
       {/* React Hooks */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.05}>
+        <h2 id="react-hooks" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           React Hooks
         </h2>
         <p className="text-sm text-agentfi-text-secondary mb-4">
@@ -193,10 +179,10 @@ function App() {
       </Section>
 
       {/* Python SDK */}
-      <Section>
+      <Section delay={0.1}>
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <h2 className="text-xl font-semibold text-agentfi-text">
+            <h2 id="python-sdk" className="text-xl font-semibold text-agentfi-text scroll-mt-20">
               Python
             </h2>
             <Badge variant="outline" className="text-xs border-agentfi-border text-agentfi-text-muted">
@@ -263,8 +249,8 @@ asyncio.run(main())`}
       </Section>
 
       {/* SDK Features Checklist */}
-      <Section>
-        <h2 className="text-xl font-semibold text-agentfi-text mb-6">
+      <Section delay={0.15}>
+        <h2 id="sdk-features" className="text-xl font-semibold text-agentfi-text mb-6 scroll-mt-20">
           SDK Features
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

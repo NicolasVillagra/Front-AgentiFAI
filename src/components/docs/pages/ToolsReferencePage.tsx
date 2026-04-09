@@ -9,6 +9,28 @@ import { CodeBlock } from '../CodeBlock';
 import { cn } from '@/lib/utils';
 
 // -----------------------------------------------------------
+// Shared helpers
+// -----------------------------------------------------------
+const fade = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+};
+
+function Section({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.section
+      variants={fade}
+      initial="initial"
+      animate="animate"
+      transition={{ duration: 0.35, delay }}
+      className={className}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
+// -----------------------------------------------------------
 // Types
 // -----------------------------------------------------------
 interface ToolParam {
@@ -293,31 +315,15 @@ function ToolCard({ tool }: { tool: ToolDef }) {
 export function ToolsReferencePage() {
   return (
     <div className="space-y-12">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="space-y-4"
-      >
-        <h1 className="text-3xl font-bold tracking-tight text-agentfi-text">
-          Tools Reference
-        </h1>
-        <p className="text-lg text-agentfi-text-secondary leading-relaxed max-w-2xl">
-          AgentFi includes a library of pre-built tools that agents can invoke.
-          Tools are automatically selected during agent creation based on your
-          prompt, or you can specify them explicitly.
-        </p>
+      <Section>
         <Callout variant="info" title="Automatic Tool Selection">
           When you create an agent, the Guardian system analyzes your prompt and selects the most appropriate tools. You don&apos;t need to manually configure tools unless you want fine-grained control.
         </Callout>
-      </motion.div>
+      </Section>
 
       {/* Built-in tools */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-      >
-        <h2 className="text-xl font-semibold text-agentfi-text mb-4">
+      <Section delay={0.05}>
+        <h2 id="built-in-tools" className="text-xl font-semibold text-agentfi-text mb-4 scroll-mt-20">
           Built-in Tools
         </h2>
         <div className="space-y-3">
@@ -325,16 +331,11 @@ export function ToolsReferencePage() {
             <ToolCard key={tool.id} tool={tool} />
           ))}
         </div>
-      </motion.div>
+      </Section>
 
       {/* Custom Tools */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15 }}
-        className="space-y-4"
-      >
-        <h2 className="text-xl font-semibold text-agentfi-text">
+      <Section delay={0.1} className="space-y-4">
+        <h2 id="custom-tools" className="text-xl font-semibold text-agentfi-text scroll-mt-20">
           Custom Tools
         </h2>
         <p className="text-sm text-agentfi-text-secondary leading-relaxed">
@@ -388,7 +389,7 @@ console.log('Tool registered:', tool.id, tool.status);
         <Callout variant="warning" title="Security Review">
           All custom tools go through the Guardian safety review. Tools that access sensitive data (private keys, personal info) or perform irreversible actions (deletions, transfers) require explicit approval and may be subject to additional rate limiting.
         </Callout>
-      </motion.div>
+      </Section>
     </div>
   );
 }
